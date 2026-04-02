@@ -4,7 +4,11 @@ import os
 import subprocess
 from openai import OpenAI
 import google.generativeai as genai
-from vllm import LLM, SamplingParams
+try:
+    from vllm import LLM, SamplingParams
+except ImportError:
+    LLM = None
+    SamplingParams = None
 import time
 
 
