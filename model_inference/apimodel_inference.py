@@ -34,7 +34,10 @@ class APIModelInference(BaseHandler):
 
         load_dotenv()
 
-        if "gpt" in self.model_name:
+        if "qwen3:" in self.model_name or "gemma4:" in self.model_name:
+            api_key = os.getenv("OLLAMA_API_KEY", "ollama")
+            base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1")
+        elif "gpt" in self.model_name:
             api_key = os.getenv("GPT_AGENT_API_KEY")
             base_url = os.getenv("GPT_BASE_URL")
         elif "deepseek-r1" in self.model_name:
@@ -43,7 +46,7 @@ class APIModelInference(BaseHandler):
         elif "o1" in self.model_name:
             api_key = os.getenv("GPT_AGENT_API_KEY")
             base_url = os.getenv("GPT_BASE_URL")
-            
+
         self.client = OpenAI(base_url=base_url, api_key=api_key)
         self.model_name = model_name
         self.max_dialog_turns = max_dialog_turns

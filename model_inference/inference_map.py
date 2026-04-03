@@ -32,6 +32,10 @@ inference_map_groups = {
         "gpt-4o-mini-2024-07-18",
         "claude-3-5-sonnet-20241022",
         "claude-3-haiku-20240307",
+        "qwen3:8b",
+        "qwen3:14b",
+        "qwen3:32b",
+        "gemma4:31b",
     ],
     CommonInference: [
         "gemini-1.5-pro",
