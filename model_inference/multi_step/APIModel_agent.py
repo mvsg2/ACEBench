@@ -80,6 +80,11 @@ class APIAgent_step():
         else:
             raise ValueError(f"Unknown model name: {self.model_name}")
 
+        # Fall back to local vLLM server if no model-specific URL is configured
+        if base_url is None and os.getenv("VLLM_BASE_URL"):
+            api_key = os.getenv("VLLM_API_KEY", "dummy")
+            base_url = os.getenv("VLLM_BASE_URL")
+
         self.client = OpenAI(base_url=base_url, api_key=api_key)
         self.temperature = temperature
         self.top_p = top_p
