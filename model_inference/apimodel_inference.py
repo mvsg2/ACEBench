@@ -43,7 +43,11 @@ class APIModelInference(BaseHandler):
         elif "o1" in self.model_name:
             api_key = os.getenv("GPT_AGENT_API_KEY")
             base_url = os.getenv("GPT_BASE_URL")
-            
+        else:
+            # Generic vLLM / OpenAI-compatible server (e.g., Gaudi vLLM)
+            api_key = os.getenv("VLLM_API_KEY", "dummy")
+            base_url = os.getenv("VLLM_BASE_URL")
+
         self.client = OpenAI(base_url=base_url, api_key=api_key)
         self.model_name = model_name
         self.max_dialog_turns = max_dialog_turns

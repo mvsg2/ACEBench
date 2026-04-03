@@ -18,6 +18,7 @@ English | [中文](README_CN.md)
   - [6.1\. Inference Script](#open_source_inference)
   - [6.2\. Inference Examples](#openai_inference)
 - [7\. Evaluation](#evaluation)
+- [8\. Running on ASU SOL Gaudi2](#sol)
 - [Citation](#citation)
 
 ---
@@ -197,6 +198,116 @@ To evaluate the performance of the models, use the `eval_main.py` script. This s
 ```bash
 python eval_main.py --model <model_name> --category <category> --language <language>
 ```
+
+<span id="sol">
+</span>
+
+## 🖥️ 8\. Running on ASU SOL Gaudi2 [[Back to Top]](#content)
+
+ACEBench can be run on Intel Gaudi2 HPUs via the ASU SOL cluster. The `SOL_env/` directory contains SLURM scripts that spin up a vLLM-Gaudi server and run inference against it.
+
+### Models
+
+| Model | HPUs | Tensor Parallel | Time (normal+special) | Time (agent) |
+|-------|------|-----------------|----------------------|--------------|
+| Qwen3-8B | 2 | 1 | 6h | 8h |
+| Qwen3-14B | 2 | 2 | 8h | 10h |
+| Qwen3-32B | 4 | 4 | 10h | 12h |
+
+### Prerequisites
+
+1. ASU SOL cluster access with SLURM account `class_cse59827694spring2026`
+2. A `.env` file in the repo root with:
+   ```
+   GPT_AGENT_API_KEY=sk-...
+   GPT_BASE_URL=https://api.openai.com/v1
+   ```
+   (Required for agent categories which use GPT-4o-mini as the user simulator)
+
+### Quick Start
+
+```bash
+# Clone to SOL scratch space
+cd /scratch/$USER
+git clone <repo-url> acebench-project && cd acebench-project
+
+# 1. Verify Gaudi environment
+sbatch SOL_env/gaudi_setup_check.sh
+
+# 2. Submit all jobs for a model
+./SOL_env/qwen3_8b/submit_all.sh
+
+# Or submit individual job types
+sbatch SOL_env/qwen3_8b/run_normal_special.sh   # normal + special categories
+sbatch SOL_env/qwen3_8b/run_agent.sh            # agent categories (needs GPT API key)
+```
+
+### Directory Structure
+
+```
+SOL_env/
+├── generate_scripts.py        # Regenerate all SLURM scripts
+├── gaudi_setup_check.sh       # Environment diagnostic
+├── qwen3_8b/
+│   ├── run_normal_special.sh  # SLURM job: normal + special (973 test cases)
+│   ├── run_agent.sh           # SLURM job: agent (50 multi-turn dialogues)
+│   ├── submit_all.sh          # Submit both jobs
+│   └── logs/
+├── qwen3_14b/
+│   └── (same structure)
+└── qwen3_32b/
+    └── (same structure)
+```
+
+### How It Works
+
+Each SLURM script:
+1. Requests exclusive Gaudi node with HPUs
+2. Starts a vLLM-Gaudi server via Apptainer container
+3. Waits for the server health check to pass
+4. Sets `VLLM_BASE_URL` / `VLLM_API_KEY` env vars
+5. Runs `python generate.py --model MODEL --category CATEGORIES --language en`
+6. Cleans up HPU resources on exit
+
+Results are saved to `result_all/result_en/{model_name}/`.
+
+### Monitoring Jobs
+
+```bash
+# Check job status
+squeue -u $USER
+
+# Watch live output
+tail -f SOL_env/qwen3_8b/logs/ace-qwen3_8b-normal_special_<JOB_ID>.out
+
+# Check vLLM server logs
+tail -f SOL_env/qwen3_8b/logs/vllm_qwen3_8b_<JOB_ID>.log
+```
+
+### Evaluation (after inference)
+
+Evaluation runs locally (no GPU needed):
+
+```bash
+python eval_main.py --model Qwen/Qwen3-8B --category test_all --language en
+```
+
+### Regenerating Scripts
+
+To modify configuration or add new models, edit `SOL_env/generate_scripts.py` and run:
+
+```bash
+python SOL_env/generate_scripts.py           # Generate
+python SOL_env/generate_scripts.py --dry-run # Preview only
+```
+
+### Adding Gemma4 (or other models)
+
+1. Uncomment/add the model config in `SOL_env/generate_scripts.py`
+2. Add the HuggingFace model ID to `model_inference/inference_map.py` under `APIModelInference`
+3. Regenerate scripts: `python SOL_env/generate_scripts.py`
+
+---
 
 ## 📄 Citation
 
