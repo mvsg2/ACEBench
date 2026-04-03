@@ -142,13 +142,13 @@ fi
 # ── Setup Python environment ──
 module load mamba/latest
 set +e
-conda activate acebench 2>/dev/null
+source activate acebench 2>/dev/null
 ACTIVATE_STATUS=$?
 set -e
 if [ $ACTIVATE_STATUS -ne 0 ]; then
     echo "Creating acebench conda environment..."
     mamba create -n acebench -c conda-forge python=3.11 -y
-    conda activate acebench
+    source activate acebench
 fi
 cd "$REPO_ROOT"
 pip install -r requirements.txt
