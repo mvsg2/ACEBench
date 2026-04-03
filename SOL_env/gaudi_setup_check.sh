@@ -106,7 +106,7 @@ echo "=== Diagnostic Summary ==="
 echo "========================================"
 
 HAS_HLSMI=false; command -v hl-smi &> /dev/null && HAS_HLSMI=true
-HAS_DEVICES=false; [ -e /dev/accel0 ] || [ -e /dev/hl0 ] && HAS_DEVICES=true
+HAS_DEVICES=false; { [ -e /dev/accel0 ] || [ -e /dev/hl0 ]; } && HAS_DEVICES=true
 HAS_CONTAINER=false; [ -f "$CONTAINER" ] && HAS_CONTAINER=true
 
 echo "hl-smi available:      $HAS_HLSMI"

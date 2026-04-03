@@ -141,9 +141,16 @@ fi
 
 # ── Setup Python environment ──
 module load mamba/latest
-source activate acebench 2>/dev/null || { mamba create -n acebench -c conda-forge python=3.11 -y; source activate acebench; }
+set +e
+conda activate acebench 2>/dev/null
+if [ $? -ne 0 ]; then
+    echo "Creating acebench conda environment..."
+    mamba create -n acebench -c conda-forge python=3.11 -y
+    conda activate acebench
+fi
+set -e
 cd "$REPO_ROOT"
-pip install -r requirements.txt 2>/dev/null || true
+pip install -r requirements.txt
 
 # ── Set env vars for ACEBench ──
 export VLLM_BASE_URL="http://localhost:${PORT}/v1"
