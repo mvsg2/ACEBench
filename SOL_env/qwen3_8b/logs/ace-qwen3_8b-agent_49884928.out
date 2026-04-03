@@ -1,0 +1,423 @@
+========================================
+=== ACEBench QWEN3_8B — Agent ===
+========================================
+Started at: Thu Apr  2 22:01:16 MST 2026
+Job ID: 49884928
+Node: gaudi004
+Model: Qwen/Qwen3-8B
+Categories: agent
++-----------------------------------------------------------------------------+
+| HL-SMI Version:                              hl-1.23.0-fw-62.2.1.1          |
+| Driver Version:                                     1.23.0-2eae87a          |
+| Nic Driver Version:                                 1.23.0-2eae87a          |
+|-------------------------------+----------------------+----------------------+
+| AIP  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncor-Events|
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | AIP-Util  Compute M. |
+|===============================+======================+======================|
+|   0  HL-225              N/A  | 0000:1a:00.0     N/A |                   0  |
+| N/A   31C   P0   74W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   1  HL-225              N/A  | 0000:b3:00.0     N/A |                   0  |
+| N/A   29C   P0   82W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   2  HL-225              N/A  | 0000:19:00.0     N/A |                   0  |
+| N/A   28C   P0   96W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   3  HL-225              N/A  | 0000:43:00.0     N/A |                   0  |
+| N/A   29C   P0   86W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   4  HL-225              N/A  | 0000:b4:00.0     N/A |                   1  |
+| N/A   30C   P0   86W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   5  HL-225              N/A  | 0000:44:00.0     N/A |                   0  |
+| N/A   28C   P0   59W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   6  HL-225              N/A  | 0000:cc:00.0     N/A |                   1  |
+| N/A   30C   P0   97W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   7  HL-225              N/A  | 0000:cd:00.0     N/A |                   1  |
+| N/A   28C   P0   84W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+| Compute Processes:                                               AIP Memory |
+|  AIP       PID   Type   Process name                             Usage      |
+|=============================================================================|
+|   0        N/A   N/A    N/A                                      N/A        |
+|   1        N/A   N/A    N/A                                      N/A        |
+|   2        N/A   N/A    N/A                                      N/A        |
+|   3        N/A   N/A    N/A                                      N/A        |
+|   4        N/A   N/A    N/A                                      N/A        |
+|   5        N/A   N/A    N/A                                      N/A        |
+|   6        N/A   N/A    N/A                                      N/A        |
+|   7        N/A   N/A    N/A                                      N/A        |
++=============================================================================+
+[Gaudi-Diffusion env]
+  PT_HPU_LAZY_MODE=1
+  HABANA_VISIBLE_DEVICES=all
+  HF_HOME=/scratch/vmanda12/my_hf_cache
+  TRANSFORMERS_CACHE=/scratch/vmanda12/my_hf_cache/hub
+  HF_DATASETS_CACHE=/scratch/vmanda12/my_hf_cache/datasets
+  TORCH_HOME=/scratch/vmanda12/my_hf_cache/torch
+  XDG_CACHE_HOME=/scratch/vmanda12/.cache
+  PIP_CACHE_DIR=/scratch/vmanda12/pip-cache
+  TMPDIR=/tmp
+=== Starting vLLM server (QWEN3_8B) ===
+Waiting for vLLM server........... Ready! (90s)
+
+=====================================================================
+This module is only for creating or activating Python environments:
+$ mamba create -n myenv -c conda-forge python=3 <package_name>
+$ source activate myenv
+
+Only run "pip install" after activating an environment.
+Running pip without activating an environment is known to cause issues.
+
+To list available environments:
+$ mamba info --envs
+
+Other uses are not tested. More info: https://links.asu.edu/solpy
+=====================================================================
+
+  
+Creating acebench conda environment...
+
+Looking for: ['python=3.11']
+
+error    libmamba Could not open lockfile '/packages/apps/mamba/2.0.8/pkgs/cache/cache.lock'
+warning  libmamba Cache file "/packages/apps/mamba/2.0.8/pkgs/cache/497deca9.json" was modified by another program
+conda-forge/linux-64                                        Using cache
+error    libmamba Could not open lockfile '/packages/apps/mamba/2.0.8/pkgs/cache/cache.lock'
+warning  libmamba Cache file "/packages/apps/mamba/2.0.8/pkgs/cache/09cdf8bf.json" was modified by another program
+conda-forge/noarch                                          Using cache
+Transaction
+
+  Prefix: /home/vmanda12/.conda/envs/acebench
+
+  Updating specs:
+
+   - python=3.11
+
+
+  Package               Version  Build                 Channel           Size
+───────────────────────────────────────────────────────────────────────────────
+  Install:
+───────────────────────────────────────────────────────────────────────────────
+
+  + libzlib               1.3.2  h25fd6f3_2            conda-forge     Cached
+  + libgomp              15.2.0  he0feb66_18           conda-forge     Cached
+  + zstd                  1.5.7  hb78ec9c_6            conda-forge     Cached
+  + _openmp_mutex           4.5  20_gnu                conda-forge     Cached
+  + ld_impl_linux-64     2.45.1  default_hbd61a6d_102  conda-forge     Cached
+  + libgcc               15.2.0  he0feb66_18           conda-forge     Cached
+  + libstdcxx            15.2.0  h934c35e_18           conda-forge     Cached
+  + tk                   8.6.13  noxft_h366c992_103    conda-forge     Cached
+  + libffi                3.5.2  h3435931_0            conda-forge     Cached
+  + libgcc-ng            15.2.0  h69a702a_18           conda-forge     Cached
+  + libuuid                2.42  h5347b49_0            conda-forge     Cached
+  + libnsl                2.0.1  hb9d3cd8_1            conda-forge     Cached
+  + libexpat              2.7.5  hecca717_0            conda-forge     Cached
+  + bzip2                 1.0.8  hda65f42_9            conda-forge     Cached
+  + ncurses                 6.5  h2d0b736_3            conda-forge     Cached
+  + liblzma               5.8.2  hb03c661_0            conda-forge     Cached
+  + icu                    78.3  h33c6efd_0            conda-forge     Cached
+  + libxcrypt            4.4.36  hd590300_1            conda-forge     Cached
+  + readline                8.3  h853b02a_0            conda-forge     Cached
+  + libsqlite            3.52.0  hf4e2dac_0            conda-forge     Cached
+  + tzdata                2025c  hc9c84f9_1            conda-forge     Cached
+  + ca-certificates   2026.2.25  hbd8a1cb_0            conda-forge     Cached
+  + openssl               3.6.1  h35e630c_1            conda-forge     Cached
+  + python              3.11.15  hd63d673_0_cpython    conda-forge     Cached
+  + packaging              26.0  pyhcf101f3_0          conda-forge     Cached
+  + setuptools           82.0.1  pyh332efcf_0          conda-forge     Cached
+  + wheel                0.46.3  pyhd8ed1ab_0          conda-forge     Cached
+  + pip                  26.0.1  pyh8b19718_0          conda-forge     Cached
+
+  Summary:
+
+  Install: 28 packages
+
+  Total download: 0 B
+
+───────────────────────────────────────────────────────────────────────────────
+
+
+
+Downloading and Extracting Packages: ...working... done
+Preparing transaction: - \ | done
+Verifying transaction: - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / done
+Executing transaction: \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - done
+
+To activate this environment, use
+
+     $ source activate acebench
+
+To deactivate an active environment, use
+
+     $ source deactivate
+
+
+CondaError: Run 'conda init' before 'conda activate'
+
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: openai==1.64.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 1)) (1.64.0)
+Requirement already satisfied: google-generativeai==0.8.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 2)) (0.8.3)
+Requirement already satisfied: openpyxl==3.1.5 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 3)) (3.1.5)
+Requirement already satisfied: pandas==2.2.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 4)) (2.2.3)
+Requirement already satisfied: protobuf==5.29.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 5)) (5.29.3)
+Requirement already satisfied: python-dotenv==1.0.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 6)) (1.0.1)
+Requirement already satisfied: tqdm==4.67.1 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from -r requirements.txt (line 7)) (4.67.1)
+Requirement already satisfied: urllib3==2.3.0 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from -r requirements.txt (line 8)) (2.3.0)
+Requirement already satisfied: vllm==0.6.1.post1 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 9)) (0.6.1.post1)
+Requirement already satisfied: wcwidth==0.2.13 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 10)) (0.2.13)
+Requirement already satisfied: anyio<5,>=3.5.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (4.12.1)
+Requirement already satisfied: distro<2,>=1.7.0 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: httpx<1,>=0.23.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (0.28.1)
+Requirement already satisfied: jiter<1,>=0.4.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (0.12.0)
+Requirement already satisfied: pydantic<3,>=1.9.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (2.12.5)
+Requirement already satisfied: sniffio in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: typing-extensions<5,>=4.11 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (4.15.0)
+Requirement already satisfied: google-ai-generativelanguage==0.6.10 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-generativeai==0.8.3->-r requirements.txt (line 2)) (0.6.10)
+Requirement already satisfied: google-api-core in /home/vmanda12/.local/lib/python3.12/site-packages (from google-generativeai==0.8.3->-r requirements.txt (line 2)) (2.29.0)
+Requirement already satisfied: google-api-python-client in /home/vmanda12/.local/lib/python3.12/site-packages (from google-generativeai==0.8.3->-r requirements.txt (line 2)) (2.188.0)
+Requirement already satisfied: google-auth>=2.15.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-generativeai==0.8.3->-r requirements.txt (line 2)) (2.49.0.dev0)
+Requirement already satisfied: et-xmlfile in /home/vmanda12/.local/lib/python3.12/site-packages (from openpyxl==3.1.5->-r requirements.txt (line 3)) (2.0.0)
+Requirement already satisfied: numpy>=1.26.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from pandas==2.2.3->-r requirements.txt (line 4)) (1.26.4)
+Requirement already satisfied: python-dateutil>=2.8.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from pandas==2.2.3->-r requirements.txt (line 4)) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from pandas==2.2.3->-r requirements.txt (line 4)) (2026.1.post1)
+Requirement already satisfied: tzdata>=2022.7 in /home/vmanda12/.local/lib/python3.12/site-packages (from pandas==2.2.3->-r requirements.txt (line 4)) (2025.3)
+Requirement already satisfied: psutil in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (7.2.2)
+Requirement already satisfied: sentencepiece in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.2.1)
+Requirement already satisfied: requests in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.32.3)
+Requirement already satisfied: py-cpuinfo in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (9.0.0)
+Requirement already satisfied: transformers>=4.43.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (5.5.0)
+Requirement already satisfied: tokenizers>=0.19.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.22.2)
+Requirement already satisfied: fastapi>=0.114.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.135.3)
+Requirement already satisfied: aiohttp in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.13.3)
+Requirement already satisfied: uvicorn[standard] in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.42.0)
+Requirement already satisfied: pillow in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.2.0)
+Requirement already satisfied: prometheus-client>=0.18.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.24.1)
+Requirement already satisfied: prometheus-fastapi-instrumentator>=7.0.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (7.1.0)
+Requirement already satisfied: tiktoken>=0.6.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.12.0)
+Requirement already satisfied: lm-format-enforcer==0.10.6 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.10.6)
+Requirement already satisfied: outlines<0.1,>=0.0.43 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.0.46)
+Requirement already satisfied: filelock>=3.10.4 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.20.3)
+Requirement already satisfied: partial-json-parser in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.2.1.1.post7)
+Requirement already satisfied: pyzmq in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (27.1.0)
+Requirement already satisfied: msgspec in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.20.0)
+Requirement already satisfied: gguf==0.9.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.9.1)
+Requirement already satisfied: importlib-metadata in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (8.7.1)
+Requirement already satisfied: mistral-common>=1.4.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.11.0)
+Requirement already satisfied: pyyaml in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (6.0.3)
+Requirement already satisfied: einops in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.8.2)
+Requirement already satisfied: ray>=2.9 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.54.1)
+Requirement already satisfied: nvidia-ml-py in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (13.595.45)
+Requirement already satisfied: torch==2.4.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.4.0)
+Requirement already satisfied: torchvision==0.19 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.19.0)
+Requirement already satisfied: xformers==0.0.27.post2 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.0.27.post2)
+Requirement already satisfied: vllm-flash-attn==2.6.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.6.1)
+Requirement already satisfied: six>=1.16.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.17.0)
+Requirement already satisfied: proto-plus<2.0.0dev,>=1.22.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-ai-generativelanguage==0.6.10->google-generativeai==0.8.3->-r requirements.txt (line 2)) (1.27.0)
+Requirement already satisfied: interegular>=0.3.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from lm-format-enforcer==0.10.6->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.3.3)
+Requirement already satisfied: packaging in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from lm-format-enforcer==0.10.6->vllm==0.6.1.post1->-r requirements.txt (line 9)) (24.2)
+Requirement already satisfied: sympy in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.14.0)
+Requirement already satisfied: networkx in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.6.1)
+Requirement already satisfied: jinja2 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.1.6)
+Requirement already satisfied: fsspec in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2026.1.0)
+Requirement already satisfied: setuptools in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (75.8.2)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.1.105 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.1.105)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.1.105 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.1.105)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.1.105 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.1.105)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.1.3.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.1.3.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.0.2.54 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (11.0.2.54)
+Requirement already satisfied: nvidia-curand-cu12==10.3.2.106 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (10.3.2.106)
+Requirement already satisfied: nvidia-cusolver-cu12==11.4.5.107 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (11.4.5.107)
+Requirement already satisfied: nvidia-cusparse-cu12==12.1.0.106 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.1.0.106)
+Requirement already satisfied: nvidia-nccl-cu12==2.20.5 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.20.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.1.105 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.1.105)
+Requirement already satisfied: triton==3.0.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.0.0)
+Requirement already satisfied: nvidia-nvjitlink-cu12 in /home/vmanda12/.local/lib/python3.12/site-packages (from nvidia-cusolver-cu12==11.4.5.107->torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.9.86)
+Requirement already satisfied: idna>=2.8 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from anyio<5,>=3.5.0->openai==1.64.0->-r requirements.txt (line 1)) (3.10)
+Requirement already satisfied: starlette>=0.46.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from fastapi>=0.114.1->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.52.1)
+Requirement already satisfied: typing-inspection>=0.4.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from fastapi>=0.114.1->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.4.2)
+Requirement already satisfied: annotated-doc>=0.0.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from fastapi>=0.114.1->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.0.4)
+Requirement already satisfied: googleapis-common-protos<2.0.0,>=1.56.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-core->google-generativeai==0.8.3->-r requirements.txt (line 2)) (1.72.0)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2)) (0.4.2)
+Requirement already satisfied: cryptography>=38.0.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2)) (46.0.4)
+Requirement already satisfied: certifi in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from httpx<1,>=0.23.0->openai==1.64.0->-r requirements.txt (line 1)) (2025.1.31)
+Requirement already satisfied: httpcore==1.* in /home/vmanda12/.local/lib/python3.12/site-packages (from httpx<1,>=0.23.0->openai==1.64.0->-r requirements.txt (line 1)) (1.0.9)
+Requirement already satisfied: h11>=0.16 in /home/vmanda12/.local/lib/python3.12/site-packages (from httpcore==1.*->httpx<1,>=0.23.0->openai==1.64.0->-r requirements.txt (line 1)) (0.16.0)
+Requirement already satisfied: jsonschema>=4.21.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from mistral-common>=1.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (4.26.0)
+Requirement already satisfied: pydantic-extra-types>=2.10.5 in /home/vmanda12/.local/lib/python3.12/site-packages (from pydantic-extra-types[pycountry]>=2.10.5->mistral-common>=1.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.11.1)
+Requirement already satisfied: lark in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.3.1)
+Requirement already satisfied: nest-asyncio in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.6.0)
+Requirement already satisfied: cloudpickle in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.1.2)
+Requirement already satisfied: diskcache in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (5.6.3)
+Requirement already satisfied: numba in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.65.0)
+Requirement already satisfied: referencing in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.37.0)
+Requirement already satisfied: datasets in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (4.8.4)
+Requirement already satisfied: pycountry in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (26.2.16)
+Requirement already satisfied: pyairports in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.0.1)
+Requirement already satisfied: annotated-types>=0.6.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from pydantic<3,>=1.9.0->openai==1.64.0->-r requirements.txt (line 1)) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.5 in /home/vmanda12/.local/lib/python3.12/site-packages (from pydantic<3,>=1.9.0->openai==1.64.0->-r requirements.txt (line 1)) (2.41.5)
+Requirement already satisfied: click>=7.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from ray>=2.9->vllm==0.6.1.post1->-r requirements.txt (line 9)) (8.3.1)
+Requirement already satisfied: msgpack<2.0.0,>=1.0.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from ray>=2.9->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.1.2)
+Requirement already satisfied: charset_normalizer<4,>=2 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from requests->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.4.1)
+Requirement already satisfied: regex>=2022.1.18 in /home/vmanda12/.local/lib/python3.12/site-packages (from tiktoken>=0.6.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2026.1.15)
+Requirement already satisfied: huggingface-hub<2.0,>=0.16.4 in /home/vmanda12/.local/lib/python3.12/site-packages (from tokenizers>=0.19.1->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.8.0)
+Requirement already satisfied: typer in /home/vmanda12/.local/lib/python3.12/site-packages (from transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.24.1)
+Requirement already satisfied: safetensors>=0.4.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.7.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (25.4.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (6.7.1)
+Requirement already satisfied: propcache>=0.2.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.22.0)
+Requirement already satisfied: httplib2<1.0.0,>=0.19.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-python-client->google-generativeai==0.8.3->-r requirements.txt (line 2)) (0.31.2)
+Requirement already satisfied: google-auth-httplib2<1.0.0,>=0.2.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-python-client->google-generativeai==0.8.3->-r requirements.txt (line 2)) (0.3.0)
+Requirement already satisfied: uritemplate<5,>=3.0.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-python-client->google-generativeai==0.8.3->-r requirements.txt (line 2)) (4.2.0)
+Requirement already satisfied: zipp>=3.20 in /home/vmanda12/.local/lib/python3.12/site-packages (from importlib-metadata->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.23.0)
+Requirement already satisfied: httptools>=0.6.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from uvicorn[standard]->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.7.1)
+Requirement already satisfied: uvloop>=0.15.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from uvicorn[standard]->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.22.1)
+Requirement already satisfied: watchfiles>=0.20 in /home/vmanda12/.local/lib/python3.12/site-packages (from uvicorn[standard]->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.1.1)
+Requirement already satisfied: websockets>=10.4 in /home/vmanda12/.local/lib/python3.12/site-packages (from uvicorn[standard]->vllm==0.6.1.post1->-r requirements.txt (line 9)) (16.0)
+Requirement already satisfied: cffi>=2.0.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from cryptography>=38.0.3->google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2)) (2.0.0)
+Requirement already satisfied: grpcio<2.0.0,>=1.33.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-core[grpc]!=2.0.*,!=2.1.*,!=2.10.*,!=2.2.*,!=2.3.*,!=2.4.*,!=2.5.*,!=2.6.*,!=2.7.*,!=2.8.*,!=2.9.*,<3.0.0dev,>=1.34.1->google-ai-generativelanguage==0.6.10->google-generativeai==0.8.3->-r requirements.txt (line 2)) (1.76.0)
+Requirement already satisfied: grpcio-status<2.0.0,>=1.33.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-core[grpc]!=2.0.*,!=2.1.*,!=2.10.*,!=2.2.*,!=2.3.*,!=2.4.*,!=2.5.*,!=2.6.*,!=2.7.*,!=2.8.*,!=2.9.*,<3.0.0dev,>=1.34.1->google-ai-generativelanguage==0.6.10->google-generativeai==0.8.3->-r requirements.txt (line 2)) (1.71.2)
+Requirement already satisfied: pyparsing<4,>=3.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from httplib2<1.0.0,>=0.19.0->google-api-python-client->google-generativeai==0.8.3->-r requirements.txt (line 2)) (3.3.2)
+Requirement already satisfied: hf-xet<2.0.0,>=1.4.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers>=0.19.1->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.4.3)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /home/vmanda12/.local/lib/python3.12/site-packages (from jsonschema>=4.21.1->mistral-common>=1.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2025.9.1)
+Requirement already satisfied: rpds-py>=0.25.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from jsonschema>=4.21.1->mistral-common>=1.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.30.0)
+Requirement already satisfied: pyasn1<0.7.0,>=0.6.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from pyasn1-modules>=0.2.1->google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2)) (0.6.2)
+Requirement already satisfied: pyarrow>=21.0.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (23.0.1)
+Requirement already satisfied: dill<0.4.2,>=0.3.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.4.1)
+Requirement already satisfied: xxhash in /home/vmanda12/.local/lib/python3.12/site-packages (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.6.0)
+Requirement already satisfied: multiprocess<0.70.20 in /home/vmanda12/.local/lib/python3.12/site-packages (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.70.19)
+Requirement already satisfied: MarkupSafe>=2.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from jinja2->torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.0.3)
+Requirement already satisfied: llvmlite<0.48,>=0.47.0dev0 in /home/vmanda12/.local/lib/python3.12/site-packages (from numba->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.47.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from sympy->torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.3.0)
+Requirement already satisfied: shellingham>=1.3.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.5.4)
+Requirement already satisfied: rich>=12.3.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (14.3.3)
+Requirement already satisfied: pycparser in /home/vmanda12/.local/lib/python3.12/site-packages (from cffi>=2.0.0->cryptography>=38.0.3->google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2)) (3.0)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from rich>=12.3.0->typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (4.0.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from rich>=12.3.0->typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.20.0)
+Requirement already satisfied: mdurl~=0.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from markdown-it-py>=2.2.0->rich>=12.3.0->typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.1.2)
+
+========================================
+=== Running ACEBench generate.py ===
+========================================
+Model: Qwen/Qwen3-8B
+Categories: agent
+Language: en
+Base URL: http://localhost:24928/v1
+Started at: Thu Apr  2 22:03:36 MST 2026
+WARNING 04-02 22:04:00 _custom_ops.py:18] Failed to import from vllm._C with ImportError('libcuda.so.1: cannot open shared object file: No such file or directory')
+Processing Tasks:   0%|          | 0/50 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Task raised an exception: Error code: 401 - {'error': {'message': 'Incorrect API key provided: dummy. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+Processing Tasks:   0%|          | 0/50 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/generate.py", line 199, in <module>
+    generate_results(args, model_name, test_cases_total, completed_id_set)
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/generate.py", line 145, in generate_results
+    result = future.result()  # Catch exceptions in tasks
+             ^^^^^^^^^^^^^^^
+  File "/packages/apps/mamba/2.0.8/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/packages/apps/mamba/2.0.8/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/packages/apps/mamba/2.0.8/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/generate.py", line 88, in generate_singal
+    result, process_list = model_inference.inference(question, functions, time, profile,test_case, id)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/model_inference/apimodel_inference.py", line 67, in inference
+    result, process_list = self.multi_step_inference(question, initial_config, functions, involved_classes, test_id, time)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/model_inference/apimodel_inference.py", line 206, in multi_step_inference
+    current_message = agent.respond(inference_message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/model_inference/multi_step/APIModel_agent.py", line 114, in respond
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/_utils/_utils.py", line 279, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 879, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/_base_client.py", line 1290, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/_base_client.py", line 967, in request
+    return self._request(
+           ^^^^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/_base_client.py", line 1071, in _request
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided: dummy. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}

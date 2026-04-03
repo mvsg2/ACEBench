@@ -1,0 +1,542 @@
+========================================
+=== ACEBench QWEN3_8B — Agent ===
+========================================
+Started at: Thu Apr  2 21:47:11 MST 2026
+Job ID: 49881300
+Node: gaudi004
+Model: Qwen/Qwen3-8B
+Categories: agent
++-----------------------------------------------------------------------------+
+| HL-SMI Version:                              hl-1.23.0-fw-62.2.1.1          |
+| Driver Version:                                     1.23.0-2eae87a          |
+| Nic Driver Version:                                 1.23.0-2eae87a          |
+|-------------------------------+----------------------+----------------------+
+| AIP  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncor-Events|
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | AIP-Util  Compute M. |
+|===============================+======================+======================|
+|   0  HL-225              N/A  | 0000:1a:00.0     N/A |                   0  |
+| N/A   30C   P0   77W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   1  HL-225              N/A  | 0000:b3:00.0     N/A |                   0  |
+| N/A   29C   P0   80W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   2  HL-225              N/A  | 0000:19:00.0     N/A |                   0  |
+| N/A   28C   P0   94W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   3  HL-225              N/A  | 0000:43:00.0     N/A |                   0  |
+| N/A   29C   P0   91W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   4  HL-225              N/A  | 0000:b4:00.0     N/A |                   1  |
+| N/A   30C   P0   89W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   5  HL-225              N/A  | 0000:44:00.0     N/A |                   0  |
+| N/A   28C   P0   64W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   6  HL-225              N/A  | 0000:cc:00.0     N/A |                   1  |
+| N/A   30C   P0   96W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   7  HL-225              N/A  | 0000:cd:00.0     N/A |                   1  |
+| N/A   28C   P0   85W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+| Compute Processes:                                               AIP Memory |
+|  AIP       PID   Type   Process name                             Usage      |
+|=============================================================================|
+|   0        N/A   N/A    N/A                                      N/A        |
+|   1        N/A   N/A    N/A                                      N/A        |
+|   2        N/A   N/A    N/A                                      N/A        |
+|   3        N/A   N/A    N/A                                      N/A        |
+|   4        N/A   N/A    N/A                                      N/A        |
+|   5        N/A   N/A    N/A                                      N/A        |
+|   6        N/A   N/A    N/A                                      N/A        |
+|   7        N/A   N/A    N/A                                      N/A        |
++=============================================================================+
+[Gaudi-Diffusion env]
+  PT_HPU_LAZY_MODE=1
+  HABANA_VISIBLE_DEVICES=all
+  HF_HOME=/scratch/vmanda12/my_hf_cache
+  TRANSFORMERS_CACHE=/scratch/vmanda12/my_hf_cache/hub
+  HF_DATASETS_CACHE=/scratch/vmanda12/my_hf_cache/datasets
+  TORCH_HOME=/scratch/vmanda12/my_hf_cache/torch
+  XDG_CACHE_HOME=/scratch/vmanda12/.cache
+  PIP_CACHE_DIR=/scratch/vmanda12/pip-cache
+  TMPDIR=/tmp
+=== Starting vLLM server (QWEN3_8B) ===
+Waiting for vLLM server................ Ready! (140s)
+
+=====================================================================
+This module is only for creating or activating Python environments:
+$ mamba create -n myenv -c conda-forge python=3 <package_name>
+$ source activate myenv
+
+Only run "pip install" after activating an environment.
+Running pip without activating an environment is known to cause issues.
+
+To list available environments:
+$ mamba info --envs
+
+Other uses are not tested. More info: https://links.asu.edu/solpy
+=====================================================================
+
+  
+Creating acebench conda environment...
+
+Looking for: ['python=3.11']
+
+error    libmamba Could not open lockfile '/packages/apps/mamba/2.0.8/pkgs/cache/cache.lock'
+warning  libmamba Cache file "/packages/apps/mamba/2.0.8/pkgs/cache/497deca9.json" was modified by another program
+warning  libmamba Cache file "/home/vmanda12/.conda/pkgs/cache/497deca9.json" was modified by another program
+error    libmamba Could not open lockfile '/packages/apps/mamba/2.0.8/pkgs/cache/cache.lock'
+warning  libmamba Cache file "/packages/apps/mamba/2.0.8/pkgs/cache/09cdf8bf.json" was modified by another program
+warning  libmamba Cache file "/home/vmanda12/.conda/pkgs/cache/09cdf8bf.json" was modified by another program
+Transaction
+
+  Prefix: /home/vmanda12/.conda/envs/acebench
+
+  Updating specs:
+
+   - python=3.11
+
+
+  Package               Version  Build                 Channel           Size
+───────────────────────────────────────────────────────────────────────────────
+  Install:
+───────────────────────────────────────────────────────────────────────────────
+
+  + libzlib               1.3.2  h25fd6f3_2            conda-forge     Cached
+  + libgomp              15.2.0  he0feb66_18           conda-forge     Cached
+  + zstd                  1.5.7  hb78ec9c_6            conda-forge     Cached
+  + _openmp_mutex           4.5  20_gnu                conda-forge     Cached
+  + ld_impl_linux-64     2.45.1  default_hbd61a6d_102  conda-forge     Cached
+  + libgcc               15.2.0  he0feb66_18           conda-forge     Cached
+  + libstdcxx            15.2.0  h934c35e_18           conda-forge     Cached
+  + tk                   8.6.13  noxft_h366c992_103    conda-forge     Cached
+  + libffi                3.5.2  h3435931_0            conda-forge     Cached
+  + libgcc-ng            15.2.0  h69a702a_18           conda-forge     Cached
+  + libuuid                2.42  h5347b49_0            conda-forge       40kB
+  + libnsl                2.0.1  hb9d3cd8_1            conda-forge     Cached
+  + libexpat              2.7.5  hecca717_0            conda-forge       77kB
+  + bzip2                 1.0.8  hda65f42_9            conda-forge     Cached
+  + ncurses                 6.5  h2d0b736_3            conda-forge     Cached
+  + liblzma               5.8.2  hb03c661_0            conda-forge     Cached
+  + icu                    78.3  h33c6efd_0            conda-forge     Cached
+  + libxcrypt            4.4.36  hd590300_1            conda-forge     Cached
+  + readline                8.3  h853b02a_0            conda-forge     Cached
+  + libsqlite            3.52.0  hf4e2dac_0            conda-forge     Cached
+  + tzdata                2025c  hc9c84f9_1            conda-forge     Cached
+  + ca-certificates   2026.2.25  hbd8a1cb_0            conda-forge     Cached
+  + openssl               3.6.1  h35e630c_1            conda-forge     Cached
+  + python              3.11.15  hd63d673_0_cpython    conda-forge       31MB
+  + packaging              26.0  pyhcf101f3_0          conda-forge     Cached
+  + setuptools           82.0.1  pyh332efcf_0          conda-forge     Cached
+  + wheel                0.46.3  pyhd8ed1ab_0          conda-forge     Cached
+  + pip                  26.0.1  pyh8b19718_0          conda-forge     Cached
+
+  Summary:
+
+  Install: 28 packages
+
+  Total download: 31MB
+
+───────────────────────────────────────────────────────────────────────────────
+
+
+
+Downloading and Extracting Packages: ...working... done
+Preparing transaction: - \ | / - done
+Verifying transaction: | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ done
+Executing transaction: / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ done
+
+To activate this environment, use
+
+     $ source activate acebench
+
+To deactivate an active environment, use
+
+     $ source deactivate
+
+
+CondaError: Run 'conda init' before 'conda activate'
+
+Defaulting to user installation because normal site-packages is not writeable
+Collecting openai==1.64.0 (from -r requirements.txt (line 1))
+  Downloading openai-1.64.0-py3-none-any.whl.metadata (27 kB)
+Collecting google-generativeai==0.8.3 (from -r requirements.txt (line 2))
+  Downloading google_generativeai-0.8.3-py3-none-any.whl.metadata (3.9 kB)
+Collecting openpyxl==3.1.5 (from -r requirements.txt (line 3))
+  Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting pandas==2.2.3 (from -r requirements.txt (line 4))
+  Downloading pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+Collecting protobuf==5.29.3 (from -r requirements.txt (line 5))
+  Downloading protobuf-5.29.3-cp38-abi3-manylinux2014_x86_64.whl.metadata (592 bytes)
+Collecting python-dotenv==1.0.1 (from -r requirements.txt (line 6))
+  Downloading python_dotenv-1.0.1-py3-none-any.whl.metadata (23 kB)
+Requirement already satisfied: tqdm==4.67.1 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from -r requirements.txt (line 7)) (4.67.1)
+Requirement already satisfied: urllib3==2.3.0 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from -r requirements.txt (line 8)) (2.3.0)
+Collecting vllm==0.6.1.post1 (from -r requirements.txt (line 9))
+  Downloading vllm-0.6.1.post1-cp38-abi3-manylinux1_x86_64.whl.metadata (2.3 kB)
+Collecting wcwidth==0.2.13 (from -r requirements.txt (line 10))
+  Downloading wcwidth-0.2.13-py2.py3-none-any.whl.metadata (14 kB)
+Requirement already satisfied: anyio<5,>=3.5.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (4.12.1)
+Requirement already satisfied: distro<2,>=1.7.0 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: httpx<1,>=0.23.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (0.28.1)
+Requirement already satisfied: jiter<1,>=0.4.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (0.12.0)
+Requirement already satisfied: pydantic<3,>=1.9.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (2.12.5)
+Requirement already satisfied: sniffio in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: typing-extensions<5,>=4.11 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (4.15.0)
+Collecting google-ai-generativelanguage==0.6.10 (from google-generativeai==0.8.3->-r requirements.txt (line 2))
+  Downloading google_ai_generativelanguage-0.6.10-py3-none-any.whl.metadata (5.6 kB)
+Requirement already satisfied: google-api-core in /home/vmanda12/.local/lib/python3.12/site-packages (from google-generativeai==0.8.3->-r requirements.txt (line 2)) (2.29.0)
+Requirement already satisfied: google-api-python-client in /home/vmanda12/.local/lib/python3.12/site-packages (from google-generativeai==0.8.3->-r requirements.txt (line 2)) (2.188.0)
+Requirement already satisfied: google-auth>=2.15.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-generativeai==0.8.3->-r requirements.txt (line 2)) (2.49.0.dev0)
+Collecting et-xmlfile (from openpyxl==3.1.5->-r requirements.txt (line 3))
+  Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+Requirement already satisfied: numpy>=1.26.0 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from pandas==2.2.3->-r requirements.txt (line 4)) (2.2.5)
+Requirement already satisfied: python-dateutil>=2.8.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from pandas==2.2.3->-r requirements.txt (line 4)) (2.9.0.post0)
+Collecting pytz>=2020.1 (from pandas==2.2.3->-r requirements.txt (line 4))
+  Downloading pytz-2026.1.post1-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas==2.2.3->-r requirements.txt (line 4))
+  Downloading tzdata-2025.3-py2.py3-none-any.whl.metadata (1.4 kB)
+Requirement already satisfied: psutil in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (7.2.2)
+Collecting sentencepiece (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading sentencepiece-0.2.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+Collecting numpy>=1.26.0 (from pandas==2.2.3->-r requirements.txt (line 4))
+  Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Requirement already satisfied: requests in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.32.3)
+Requirement already satisfied: py-cpuinfo in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (9.0.0)
+Collecting transformers>=4.43.2 (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading transformers-5.5.0-py3-none-any.whl.metadata (32 kB)
+Requirement already satisfied: tokenizers>=0.19.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.22.2)
+Collecting fastapi>=0.114.1 (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading fastapi-0.135.3-py3-none-any.whl.metadata (28 kB)
+Requirement already satisfied: aiohttp in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.13.3)
+Collecting uvicorn[standard] (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading uvicorn-0.42.0-py3-none-any.whl.metadata (6.7 kB)
+Collecting pillow (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading pillow-12.2.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (8.8 kB)
+Collecting prometheus-client>=0.18.0 (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading prometheus_client-0.24.1-py3-none-any.whl.metadata (2.1 kB)
+Collecting prometheus-fastapi-instrumentator>=7.0.0 (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading prometheus_fastapi_instrumentator-7.1.0-py3-none-any.whl.metadata (13 kB)
+Requirement already satisfied: tiktoken>=0.6.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.12.0)
+Collecting lm-format-enforcer==0.10.6 (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading lm_format_enforcer-0.10.6-py3-none-any.whl.metadata (16 kB)
+Collecting outlines<0.1,>=0.0.43 (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading outlines-0.0.46-py3-none-any.whl.metadata (15 kB)
+Requirement already satisfied: filelock>=3.10.4 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.20.3)
+Collecting partial-json-parser (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading partial_json_parser-0.2.1.1.post7-py3-none-any.whl.metadata (6.1 kB)
+Collecting pyzmq (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading pyzmq-27.1.0-cp312-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (6.0 kB)
+Collecting msgspec (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading msgspec-0.20.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting gguf==0.9.1 (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading gguf-0.9.1-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: importlib-metadata in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (8.7.1)
+Collecting mistral-common>=1.4.0 (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading mistral_common-1.11.0-py3-none-any.whl.metadata (5.9 kB)
+Requirement already satisfied: pyyaml in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (6.0.3)
+Requirement already satisfied: einops in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.8.2)
+Collecting ray>=2.9 (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading ray-2.54.1-cp312-cp312-manylinux2014_x86_64.whl.metadata (21 kB)
+Collecting nvidia-ml-py (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading nvidia_ml_py-13.595.45-py3-none-any.whl.metadata (9.7 kB)
+Collecting torch==2.4.0 (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading torch-2.4.0-cp312-cp312-manylinux1_x86_64.whl.metadata (26 kB)
+Collecting torchvision==0.19 (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading torchvision-0.19.0-cp312-cp312-manylinux1_x86_64.whl.metadata (6.0 kB)
+Collecting xformers==0.0.27.post2 (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading xformers-0.0.27.post2-cp312-cp312-manylinux2014_x86_64.whl.metadata (1.0 kB)
+Collecting vllm-flash-attn==2.6.1 (from vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading vllm_flash_attn-2.6.1-cp312-cp312-manylinux1_x86_64.whl.metadata (476 bytes)
+Requirement already satisfied: six>=1.16.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.17.0)
+Requirement already satisfied: proto-plus<2.0.0dev,>=1.22.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-ai-generativelanguage==0.6.10->google-generativeai==0.8.3->-r requirements.txt (line 2)) (1.27.0)
+Collecting interegular>=0.3.2 (from lm-format-enforcer==0.10.6->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading interegular-0.3.3-py37-none-any.whl.metadata (3.0 kB)
+Requirement already satisfied: packaging in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from lm-format-enforcer==0.10.6->vllm==0.6.1.post1->-r requirements.txt (line 9)) (24.2)
+Requirement already satisfied: sympy in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.14.0)
+Requirement already satisfied: networkx in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.6.1)
+Requirement already satisfied: jinja2 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.1.6)
+Requirement already satisfied: fsspec in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2026.1.0)
+Requirement already satisfied: setuptools in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (75.8.2)
+Collecting nvidia-cuda-nvrtc-cu12==12.1.105 (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading nvidia_cuda_nvrtc_cu12-12.1.105-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-runtime-cu12==12.1.105 (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading nvidia_cuda_runtime_cu12-12.1.105-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-cupti-cu12==12.1.105 (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading nvidia_cuda_cupti_cu12-12.1.105-py3-none-manylinux1_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cudnn-cu12==9.1.0.70 (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cublas-cu12==12.1.3.1 (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading nvidia_cublas_cu12-12.1.3.1-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cufft-cu12==11.0.2.54 (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading nvidia_cufft_cu12-11.0.2.54-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-curand-cu12==10.3.2.106 (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading nvidia_curand_cu12-10.3.2.106-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cusolver-cu12==11.4.5.107 (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading nvidia_cusolver_cu12-11.4.5.107-py3-none-manylinux1_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cusparse-cu12==12.1.0.106 (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading nvidia_cusparse_cu12-12.1.0.106-py3-none-manylinux1_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-nccl-cu12==2.20.5 (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading nvidia_nccl_cu12-2.20.5-py3-none-manylinux2014_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx-cu12==12.1.105 (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading nvidia_nvtx_cu12-12.1.105-py3-none-manylinux1_x86_64.whl.metadata (1.7 kB)
+Collecting triton==3.0.0 (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading triton-3.0.0-1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.3 kB)
+Collecting nvidia-nvjitlink-cu12 (from nvidia-cusolver-cu12==11.4.5.107->torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Requirement already satisfied: idna>=2.8 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from anyio<5,>=3.5.0->openai==1.64.0->-r requirements.txt (line 1)) (3.10)
+Collecting starlette>=0.46.0 (from fastapi>=0.114.1->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading starlette-1.0.0-py3-none-any.whl.metadata (6.3 kB)
+Requirement already satisfied: typing-inspection>=0.4.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from fastapi>=0.114.1->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.4.2)
+Collecting annotated-doc>=0.0.2 (from fastapi>=0.114.1->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading annotated_doc-0.0.4-py3-none-any.whl.metadata (6.6 kB)
+Requirement already satisfied: googleapis-common-protos<2.0.0,>=1.56.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-core->google-generativeai==0.8.3->-r requirements.txt (line 2)) (1.72.0)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2)) (0.4.2)
+Requirement already satisfied: cryptography>=38.0.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2)) (46.0.4)
+Requirement already satisfied: certifi in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from httpx<1,>=0.23.0->openai==1.64.0->-r requirements.txt (line 1)) (2025.1.31)
+Requirement already satisfied: httpcore==1.* in /home/vmanda12/.local/lib/python3.12/site-packages (from httpx<1,>=0.23.0->openai==1.64.0->-r requirements.txt (line 1)) (1.0.9)
+Requirement already satisfied: h11>=0.16 in /home/vmanda12/.local/lib/python3.12/site-packages (from httpcore==1.*->httpx<1,>=0.23.0->openai==1.64.0->-r requirements.txt (line 1)) (0.16.0)
+Requirement already satisfied: jsonschema>=4.21.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from mistral-common>=1.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (4.26.0)
+Collecting pydantic-extra-types>=2.10.5 (from pydantic-extra-types[pycountry]>=2.10.5->mistral-common>=1.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading pydantic_extra_types-2.11.1-py3-none-any.whl.metadata (4.2 kB)
+Collecting lark (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading lark-1.3.1-py3-none-any.whl.metadata (1.8 kB)
+Collecting nest-asyncio (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading nest_asyncio-1.6.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting cloudpickle (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading cloudpickle-3.1.2-py3-none-any.whl.metadata (7.1 kB)
+Collecting diskcache (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading diskcache-5.6.3-py3-none-any.whl.metadata (20 kB)
+Collecting numba (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading numba-0.65.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.9 kB)
+Requirement already satisfied: referencing in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.37.0)
+Collecting datasets (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading datasets-4.8.4-py3-none-any.whl.metadata (19 kB)
+Collecting pycountry (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading pycountry-26.2.16-py3-none-any.whl.metadata (12 kB)
+Collecting pyairports (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading pyairports-0.0.1.tar.gz (3.1 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting starlette>=0.46.0 (from fastapi>=0.114.1->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading starlette-0.52.1-py3-none-any.whl.metadata (6.3 kB)
+Requirement already satisfied: annotated-types>=0.6.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from pydantic<3,>=1.9.0->openai==1.64.0->-r requirements.txt (line 1)) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.5 in /home/vmanda12/.local/lib/python3.12/site-packages (from pydantic<3,>=1.9.0->openai==1.64.0->-r requirements.txt (line 1)) (2.41.5)
+Requirement already satisfied: click>=7.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from ray>=2.9->vllm==0.6.1.post1->-r requirements.txt (line 9)) (8.3.1)
+Collecting msgpack<2.0.0,>=1.0.0 (from ray>=2.9->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading msgpack-1.1.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.1 kB)
+Requirement already satisfied: charset_normalizer<4,>=2 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from requests->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.4.1)
+Requirement already satisfied: regex>=2022.1.18 in /home/vmanda12/.local/lib/python3.12/site-packages (from tiktoken>=0.6.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2026.1.15)
+Requirement already satisfied: huggingface-hub<2.0,>=0.16.4 in /home/vmanda12/.local/lib/python3.12/site-packages (from tokenizers>=0.19.1->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.3.5)
+Collecting huggingface-hub<2.0,>=0.16.4 (from tokenizers>=0.19.1->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading huggingface_hub-1.8.0-py3-none-any.whl.metadata (13 kB)
+Collecting typer (from transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading typer-0.24.1-py3-none-any.whl.metadata (16 kB)
+Collecting safetensors>=0.4.3 (from transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading safetensors-0.7.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (25.4.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (6.7.1)
+Requirement already satisfied: propcache>=0.2.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.22.0)
+Requirement already satisfied: httplib2<1.0.0,>=0.19.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-python-client->google-generativeai==0.8.3->-r requirements.txt (line 2)) (0.31.2)
+Requirement already satisfied: google-auth-httplib2<1.0.0,>=0.2.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-python-client->google-generativeai==0.8.3->-r requirements.txt (line 2)) (0.3.0)
+Requirement already satisfied: uritemplate<5,>=3.0.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-python-client->google-generativeai==0.8.3->-r requirements.txt (line 2)) (4.2.0)
+Requirement already satisfied: zipp>=3.20 in /home/vmanda12/.local/lib/python3.12/site-packages (from importlib-metadata->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.23.0)
+Collecting httptools>=0.6.3 (from uvicorn[standard]->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading httptools-0.7.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+Collecting uvloop>=0.15.1 (from uvicorn[standard]->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+Collecting watchfiles>=0.20 (from uvicorn[standard]->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading watchfiles-1.1.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+Collecting websockets>=10.4 (from uvicorn[standard]->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading websockets-16.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.8 kB)
+Requirement already satisfied: cffi>=2.0.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from cryptography>=38.0.3->google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2)) (2.0.0)
+Requirement already satisfied: grpcio<2.0.0,>=1.33.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-core[grpc]!=2.0.*,!=2.1.*,!=2.10.*,!=2.2.*,!=2.3.*,!=2.4.*,!=2.5.*,!=2.6.*,!=2.7.*,!=2.8.*,!=2.9.*,<3.0.0dev,>=1.34.1->google-ai-generativelanguage==0.6.10->google-generativeai==0.8.3->-r requirements.txt (line 2)) (1.76.0)
+Requirement already satisfied: grpcio-status<2.0.0,>=1.33.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-core[grpc]!=2.0.*,!=2.1.*,!=2.10.*,!=2.2.*,!=2.3.*,!=2.4.*,!=2.5.*,!=2.6.*,!=2.7.*,!=2.8.*,!=2.9.*,<3.0.0dev,>=1.34.1->google-ai-generativelanguage==0.6.10->google-generativeai==0.8.3->-r requirements.txt (line 2)) (1.71.2)
+Requirement already satisfied: pyparsing<4,>=3.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from httplib2<1.0.0,>=0.19.0->google-api-python-client->google-generativeai==0.8.3->-r requirements.txt (line 2)) (3.3.2)
+Collecting hf-xet<2.0.0,>=1.4.2 (from huggingface-hub<2.0,>=0.16.4->tokenizers>=0.19.1->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading hf_xet-1.4.3-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /home/vmanda12/.local/lib/python3.12/site-packages (from jsonschema>=4.21.1->mistral-common>=1.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2025.9.1)
+Requirement already satisfied: rpds-py>=0.25.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from jsonschema>=4.21.1->mistral-common>=1.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.30.0)
+Requirement already satisfied: pyasn1<0.7.0,>=0.6.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from pyasn1-modules>=0.2.1->google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2)) (0.6.2)
+Collecting pyarrow>=21.0.0 (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading pyarrow-23.0.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.1 kB)
+Collecting dill<0.4.2,>=0.3.0 (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Collecting xxhash (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading xxhash-3.6.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (13 kB)
+Collecting multiprocess<0.70.20 (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading multiprocess-0.70.19-py312-none-any.whl.metadata (7.5 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from jinja2->torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.0.3)
+Collecting llvmlite<0.48,>=0.47.0dev0 (from numba->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading llvmlite-0.47.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.0 kB)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from sympy->torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.3.0)
+Requirement already satisfied: shellingham>=1.3.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.5.4)
+Collecting rich>=12.3.0 (from typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading rich-14.3.3-py3-none-any.whl.metadata (18 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=38.0.3->google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2))
+  Downloading pycparser-3.0-py3-none-any.whl.metadata (8.2 kB)
+Collecting markdown-it-py>=2.2.0 (from rich>=12.3.0->typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading markdown_it_py-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich>=12.3.0->typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=12.3.0->typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9))
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Downloading openai-1.64.0-py3-none-any.whl (472 kB)
+Downloading google_generativeai-0.8.3-py3-none-any.whl (160 kB)
+Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+Downloading pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.7/12.7 MB 61.5 MB/s eta 0:00:00
+Downloading protobuf-5.29.3-cp38-abi3-manylinux2014_x86_64.whl (319 kB)
+Downloading python_dotenv-1.0.1-py3-none-any.whl (19 kB)
+Downloading vllm-0.6.1.post1-cp38-abi3-manylinux1_x86_64.whl (170.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.7/170.7 MB 12.5 MB/s eta 0:00:00
+Downloading wcwidth-0.2.13-py2.py3-none-any.whl (34 kB)
+Downloading gguf-0.9.1-py3-none-any.whl (49 kB)
+Downloading google_ai_generativelanguage-0.6.10-py3-none-any.whl (760 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 760.0/760.0 kB 2.6 MB/s eta 0:00:00
+Downloading lm_format_enforcer-0.10.6-py3-none-any.whl (43 kB)
+Downloading torch-2.4.0-cp312-cp312-manylinux1_x86_64.whl (797.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 797.2/797.2 MB 51.9 MB/s eta 0:00:00
+Downloading torchvision-0.19.0-cp312-cp312-manylinux1_x86_64.whl (7.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.0/7.0 MB 8.3 MB/s eta 0:00:00
+Downloading vllm_flash_attn-2.6.1-cp312-cp312-manylinux1_x86_64.whl (75.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 75.9/75.9 MB 11.8 MB/s eta 0:00:00
+Downloading xformers-0.0.27.post2-cp312-cp312-manylinux2014_x86_64.whl (20.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.8/20.8 MB 16.2 MB/s eta 0:00:00
+Downloading nvidia_cublas_cu12-12.1.3.1-py3-none-manylinux1_x86_64.whl (410.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 410.6/410.6 MB 105.3 MB/s eta 0:00:00
+Downloading nvidia_cuda_cupti_cu12-12.1.105-py3-none-manylinux1_x86_64.whl (14.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.1/14.1 MB 55.7 MB/s eta 0:00:00
+Downloading nvidia_cuda_nvrtc_cu12-12.1.105-py3-none-manylinux1_x86_64.whl (23.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 23.7/23.7 MB 72.7 MB/s eta 0:00:00
+Downloading nvidia_cuda_runtime_cu12-12.1.105-py3-none-manylinux1_x86_64.whl (823 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 823.6/823.6 kB 4.2 MB/s eta 0:00:00
+Downloading nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl (664.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 664.8/664.8 MB 105.3 MB/s eta 0:00:00
+Downloading nvidia_cufft_cu12-11.0.2.54-py3-none-manylinux1_x86_64.whl (121.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 121.6/121.6 MB 84.9 MB/s eta 0:00:00
+Downloading nvidia_curand_cu12-10.3.2.106-py3-none-manylinux1_x86_64.whl (56.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 MB 86.1 MB/s eta 0:00:00
+Downloading nvidia_cusolver_cu12-11.4.5.107-py3-none-manylinux1_x86_64.whl (124.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 124.2/124.2 MB 120.4 MB/s eta 0:00:00
+Downloading nvidia_cusparse_cu12-12.1.0.106-py3-none-manylinux1_x86_64.whl (196.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 196.0/196.0 MB 91.2 MB/s eta 0:00:00
+Downloading nvidia_nccl_cu12-2.20.5-py3-none-manylinux2014_x86_64.whl (176.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 176.2/176.2 MB 89.5 MB/s eta 0:00:00
+Downloading nvidia_nvtx_cu12-12.1.105-py3-none-manylinux1_x86_64.whl (99 kB)
+Downloading triton-3.0.0-1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (209.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 209.5/209.5 MB 69.8 MB/s eta 0:00:00
+Downloading fastapi-0.135.3-py3-none-any.whl (117 kB)
+Downloading mistral_common-1.11.0-py3-none-any.whl (6.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.5/6.5 MB 15.4 MB/s eta 0:00:00
+Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.0/18.0 MB 47.7 MB/s eta 0:00:00
+Downloading outlines-0.0.46-py3-none-any.whl (101 kB)
+Downloading pillow-12.2.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 38.7 MB/s eta 0:00:00
+Downloading prometheus_client-0.24.1-py3-none-any.whl (64 kB)
+Downloading prometheus_fastapi_instrumentator-7.1.0-py3-none-any.whl (19 kB)
+Downloading pytz-2026.1.post1-py2.py3-none-any.whl (510 kB)
+Downloading ray-2.54.1-cp312-cp312-manylinux2014_x86_64.whl (72.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.7/72.7 MB 64.2 MB/s eta 0:00:00
+Downloading transformers-5.5.0-py3-none-any.whl (10.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 36.4 MB/s eta 0:00:00
+Downloading tzdata-2025.3-py2.py3-none-any.whl (348 kB)
+Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+Downloading msgspec-0.20.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (224 kB)
+Downloading nvidia_ml_py-13.595.45-py3-none-any.whl (51 kB)
+Downloading partial_json_parser-0.2.1.1.post7-py3-none-any.whl (10 kB)
+Downloading pyzmq-27.1.0-cp312-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (840 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 841.0/841.0 kB 3.0 MB/s eta 0:00:00
+Downloading sentencepiece-0.2.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 9.1 MB/s eta 0:00:00
+Downloading annotated_doc-0.0.4-py3-none-any.whl (5.3 kB)
+Downloading httptools-0.7.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (517 kB)
+Downloading huggingface_hub-1.8.0-py3-none-any.whl (625 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 625.2/625.2 kB 2.0 MB/s eta 0:00:00
+Downloading interegular-0.3.3-py37-none-any.whl (23 kB)
+Downloading msgpack-1.1.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (427 kB)
+Downloading pydantic_extra_types-2.11.1-py3-none-any.whl (79 kB)
+Downloading pycountry-26.2.16-py3-none-any.whl (8.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 25.4 MB/s eta 0:00:00
+Downloading safetensors-0.7.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (507 kB)
+Downloading starlette-0.52.1-py3-none-any.whl (74 kB)
+Downloading uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 20.0 MB/s eta 0:00:00
+Downloading watchfiles-1.1.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (456 kB)
+Downloading websockets-16.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (184 kB)
+Downloading cloudpickle-3.1.2-py3-none-any.whl (22 kB)
+Downloading datasets-4.8.4-py3-none-any.whl (526 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 527.0/527.0 kB 1.4 MB/s eta 0:00:00
+Downloading diskcache-5.6.3-py3-none-any.whl (45 kB)
+Downloading lark-1.3.1-py3-none-any.whl (113 kB)
+Downloading nest_asyncio-1.6.0-py3-none-any.whl (5.2 kB)
+Downloading numba-0.65.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 11.2 MB/s eta 0:00:00
+Downloading typer-0.24.1-py3-none-any.whl (56 kB)
+Downloading uvicorn-0.42.0-py3-none-any.whl (68 kB)
+Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+Downloading hf_xet-1.4.3-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 14.3 MB/s eta 0:00:00
+Downloading llvmlite-0.47.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (56.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 MB 43.9 MB/s eta 0:00:00
+Downloading multiprocess-0.70.19-py312-none-any.whl (150 kB)
+Downloading pyarrow-23.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (47.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.6/47.6 MB 133.7 MB/s eta 0:00:00
+Downloading rich-14.3.3-py3-none-any.whl (310 kB)
+Downloading nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.7/39.7 MB 60.3 MB/s eta 0:00:00
+Downloading xxhash-3.6.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (193 kB)
+Downloading markdown_it_py-4.0.0-py3-none-any.whl (87 kB)
+Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 4.8 MB/s eta 0:00:00
+Downloading pycparser-3.0-py3-none-any.whl (48 kB)
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Building wheels for collected packages: pyairports
+  Building wheel for pyairports (pyproject.toml): started
+  Building wheel for pyairports (pyproject.toml): finished with status 'done'
+  Created wheel for pyairports: filename=pyairports-0.0.1-py3-none-any.whl size=3522 sha256=fd5e84fd4e24cd58accc24914ba3b16499a134edf062adaedf26d8830e4e5ab3
+  Stored in directory: /scratch/vmanda12/pip-cache/wheels/17/38/6d/46c9744c0fc107fafb722708477240be475edcc6397154f362
+Successfully built pyairports
+Installing collected packages: wcwidth, pytz, pyairports, nvidia-ml-py, xxhash, websockets, uvloop, uvicorn, tzdata, triton, sentencepiece, safetensors, pyzmq, python-dotenv, pygments, pycparser, pycountry, pyarrow, protobuf, prometheus-client, pillow, partial-json-parser, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufft-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, nest-asyncio, msgspec, msgpack, mdurl, llvmlite, lark, interegular, httptools, hf-xet, et-xmlfile, diskcache, dill, cloudpickle, annotated-doc, watchfiles, starlette, pandas, openpyxl, nvidia-cusparse-cu12, nvidia-cudnn-cu12, numba, multiprocess, markdown-it-py, gguf, rich, pydantic-extra-types, prometheus-fastapi-instrumentator, openai, nvidia-cusolver-cu12, lm-format-enforcer, fastapi, typer, torch, ray, xformers, vllm-flash-attn, torchvision, mistral-common, huggingface-hub, datasets, transformers, outlines, google-ai-generativelanguage, vllm, google-generativeai
+  Attempting uninstall: python-dotenv
+    Found existing installation: python-dotenv 1.2.1
+    Uninstalling python-dotenv-1.2.1:
+      Successfully uninstalled python-dotenv-1.2.1
+  Attempting uninstall: protobuf
+    Found existing installation: protobuf 5.29.5
+    Uninstalling protobuf-5.29.5:
+      Successfully uninstalled protobuf-5.29.5
+  Attempting uninstall: hf-xet
+    Found existing installation: hf-xet 1.2.0
+    Uninstalling hf-xet-1.2.0:
+      Successfully uninstalled hf-xet-1.2.0
+  Attempting uninstall: openai
+    Found existing installation: openai 2.16.0
+    Uninstalling openai-2.16.0:
+      Successfully uninstalled openai-2.16.0
+  Attempting uninstall: huggingface-hub
+    Found existing installation: huggingface_hub 1.3.5
+    Uninstalling huggingface_hub-1.3.5:
+      Successfully uninstalled huggingface_hub-1.3.5
+  Attempting uninstall: google-ai-generativelanguage
+    Found existing installation: google-ai-generativelanguage 0.6.15
+    Uninstalling google-ai-generativelanguage-0.6.15:
+      Successfully uninstalled google-ai-generativelanguage-0.6.15
+  Attempting uninstall: google-generativeai
+    Found existing installation: google-generativeai 0.8.6
+    Uninstalling google-generativeai-0.8.6:
+      Successfully uninstalled google-generativeai-0.8.6
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+litellm 1.81.5 requires openai>=2.8.0, but you have openai 1.64.0 which is incompatible.
+Successfully installed annotated-doc-0.0.4 cloudpickle-3.1.2 datasets-4.8.4 dill-0.4.1 diskcache-5.6.3 et-xmlfile-2.0.0 fastapi-0.135.3 gguf-0.9.1 google-ai-generativelanguage-0.6.10 google-generativeai-0.8.3 hf-xet-1.4.3 httptools-0.7.1 huggingface-hub-1.8.0 interegular-0.3.3 lark-1.3.1 llvmlite-0.47.0 lm-format-enforcer-0.10.6 markdown-it-py-4.0.0 mdurl-0.1.2 mistral-common-1.11.0 msgpack-1.1.2 msgspec-0.20.0 multiprocess-0.70.19 nest-asyncio-1.6.0 numba-0.65.0 numpy-1.26.4 nvidia-cublas-cu12-12.1.3.1 nvidia-cuda-cupti-cu12-12.1.105 nvidia-cuda-nvrtc-cu12-12.1.105 nvidia-cuda-runtime-cu12-12.1.105 nvidia-cudnn-cu12-9.1.0.70 nvidia-cufft-cu12-11.0.2.54 nvidia-curand-cu12-10.3.2.106 nvidia-cusolver-cu12-11.4.5.107 nvidia-cusparse-cu12-12.1.0.106 nvidia-ml-py-13.595.45 nvidia-nccl-cu12-2.20.5 nvidia-nvjitlink-cu12-12.9.86 nvidia-nvtx-cu12-12.1.105 openai-1.64.0 openpyxl-3.1.5 outlines-0.0.46 pandas-2.2.3 partial-json-parser-0.2.1.1.post7 pillow-12.2.0 prometheus-client-0.24.1 prometheus-fastapi-instrumentator-7.1.0 protobuf-5.29.3 pyairports-0.0.1 pyarrow-23.0.1 pycountry-26.2.16 pycparser-3.0 pydantic-extra-types-2.11.1 pygments-2.20.0 python-dotenv-1.0.1 pytz-2026.1.post1 pyzmq-27.1.0 ray-2.54.1 rich-14.3.3 safetensors-0.7.0 sentencepiece-0.2.1 starlette-0.52.1 torch-2.4.0 torchvision-0.19.0 transformers-5.5.0 triton-3.0.0 typer-0.24.1 tzdata-2025.3 uvicorn-0.42.0 uvloop-0.22.1 vllm-0.6.1.post1 vllm-flash-attn-2.6.1 watchfiles-1.1.1 wcwidth-0.2.13 websockets-16.0 xformers-0.0.27.post2 xxhash-3.6.0
+ERROR: GPT_AGENT_API_KEY not set. Agent categories need GPT-4o-mini access.
+Set it in .env file or export it before submitting.

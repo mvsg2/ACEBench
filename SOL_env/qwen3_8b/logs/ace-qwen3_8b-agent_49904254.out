@@ -1,0 +1,157 @@
+========================================
+=== ACEBench QWEN3_8B — Agent ===
+========================================
+Started at: Thu Apr  2 23:16:25 MST 2026
+Job ID: 49904254
+Node: gaudi004
+Model: Qwen/Qwen3-8B
+Categories: agent
++-----------------------------------------------------------------------------+
+| HL-SMI Version:                              hl-1.23.0-fw-62.2.1.1          |
+| Driver Version:                                     1.23.0-2eae87a          |
+| Nic Driver Version:                                 1.23.0-2eae87a          |
+|-------------------------------+----------------------+----------------------+
+| AIP  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncor-Events|
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | AIP-Util  Compute M. |
+|===============================+======================+======================|
+|   0  HL-225              N/A  | 0000:1a:00.0     N/A |                   0  |
+| N/A   30C   P0   75W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   1  HL-225              N/A  | 0000:b3:00.0     N/A |                   0  |
+| N/A   29C   P0   82W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   2  HL-225              N/A  | 0000:19:00.0     N/A |                   0  |
+| N/A   28C   P0   96W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   3  HL-225              N/A  | 0000:43:00.0     N/A |                   0  |
+| N/A   29C   P0   88W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   4  HL-225              N/A  | 0000:b4:00.0     N/A |                   1  |
+| N/A   30C   P0   85W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   5  HL-225              N/A  | 0000:44:00.0     N/A |                   0  |
+| N/A   28C   P0   63W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   6  HL-225              N/A  | 0000:cc:00.0     N/A |                   1  |
+| N/A   30C   P0   96W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   7  HL-225              N/A  | 0000:cd:00.0     N/A |                   1  |
+| N/A   28C   P0   85W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+| Compute Processes:                                               AIP Memory |
+|  AIP       PID   Type   Process name                             Usage      |
+|=============================================================================|
+|   0        N/A   N/A    N/A                                      N/A        |
+|   1        N/A   N/A    N/A                                      N/A        |
+|   2        N/A   N/A    N/A                                      N/A        |
+|   3        N/A   N/A    N/A                                      N/A        |
+|   4        N/A   N/A    N/A                                      N/A        |
+|   5        N/A   N/A    N/A                                      N/A        |
+|   6        N/A   N/A    N/A                                      N/A        |
+|   7        N/A   N/A    N/A                                      N/A        |
++=============================================================================+
+[Gaudi-Diffusion env]
+  PT_HPU_LAZY_MODE=1
+  HABANA_VISIBLE_DEVICES=all
+  HF_HOME=/scratch/vmanda12/my_hf_cache
+  TRANSFORMERS_CACHE=/scratch/vmanda12/my_hf_cache/hub
+  HF_DATASETS_CACHE=/scratch/vmanda12/my_hf_cache/datasets
+  TORCH_HOME=/scratch/vmanda12/my_hf_cache/torch
+  XDG_CACHE_HOME=/scratch/vmanda12/.cache
+  PIP_CACHE_DIR=/scratch/vmanda12/pip-cache
+  TMPDIR=/tmp
+=== Starting vLLM server (QWEN3_8B) ===
+Waiting for vLLM server........... Ready! (90s)
+
+=====================================================================
+This module is only for creating or activating Python environments:
+$ mamba create -n myenv -c conda-forge python=3 <package_name>
+$ source activate myenv
+
+Only run "pip install" after activating an environment.
+Running pip without activating an environment is known to cause issues.
+
+To list available environments:
+$ mamba info --envs
+
+Other uses are not tested. More info: https://links.asu.edu/solpy
+=====================================================================
+
+  
+Creating acebench conda environment...
+
+Looking for: ['python=3.11']
+
+error    libmamba Could not open lockfile '/packages/apps/mamba/2.0.8/pkgs/cache/cache.lock'
+warning  libmamba Cache file "/packages/apps/mamba/2.0.8/pkgs/cache/497deca9.json" was modified by another program
+error    libmamba Could not open lockfile '/packages/apps/mamba/2.0.8/pkgs/cache/cache.lock'
+warning  libmamba Cache file "/packages/apps/mamba/2.0.8/pkgs/cache/09cdf8bf.json" was modified by another program
+Transaction
+
+  Prefix: /home/vmanda12/.conda/envs/acebench
+
+  Updating specs:
+
+   - python=3.11
+
+
+  Package               Version  Build                 Channel           Size
+───────────────────────────────────────────────────────────────────────────────
+  Install:
+───────────────────────────────────────────────────────────────────────────────
+
+  + libzlib               1.3.2  h25fd6f3_2            conda-forge     Cached
+  + libgomp              15.2.0  he0feb66_18           conda-forge     Cached
+  + zstd                  1.5.7  hb78ec9c_6            conda-forge     Cached
+  + _openmp_mutex           4.5  20_gnu                conda-forge     Cached
+  + ld_impl_linux-64     2.45.1  default_hbd61a6d_102  conda-forge     Cached
+  + libgcc               15.2.0  he0feb66_18           conda-forge     Cached
+  + libstdcxx            15.2.0  h934c35e_18           conda-forge     Cached
+  + tk                   8.6.13  noxft_h366c992_103    conda-forge     Cached
+  + libffi                3.5.2  h3435931_0            conda-forge     Cached
+  + libgcc-ng            15.2.0  h69a702a_18           conda-forge     Cached
+  + libuuid                2.42  h5347b49_0            conda-forge     Cached
+  + libnsl                2.0.1  hb9d3cd8_1            conda-forge     Cached
+  + libexpat              2.7.5  hecca717_0            conda-forge     Cached
+  + bzip2                 1.0.8  hda65f42_9            conda-forge     Cached
+  + ncurses                 6.5  h2d0b736_3            conda-forge     Cached
+  + liblzma               5.8.2  hb03c661_0            conda-forge     Cached
+  + icu                    78.3  h33c6efd_0            conda-forge     Cached
+  + libxcrypt            4.4.36  hd590300_1            conda-forge     Cached
+  + readline                8.3  h853b02a_0            conda-forge     Cached
+  + libsqlite            3.52.0  hf4e2dac_0            conda-forge     Cached
+  + tzdata                2025c  hc9c84f9_1            conda-forge     Cached
+  + ca-certificates   2026.2.25  hbd8a1cb_0            conda-forge     Cached
+  + openssl               3.6.1  h35e630c_1            conda-forge     Cached
+  + python              3.11.15  hd63d673_0_cpython    conda-forge     Cached
+  + packaging              26.0  pyhcf101f3_0          conda-forge     Cached
+  + setuptools           82.0.1  pyh332efcf_0          conda-forge     Cached
+  + wheel                0.46.3  pyhd8ed1ab_0          conda-forge     Cached
+  + pip                  26.0.1  pyh8b19718_0          conda-forge     Cached
+
+  Summary:
+
+  Install: 28 packages
+
+  Total download: 0 B
+
+───────────────────────────────────────────────────────────────────────────────
+
+
+
+Downloading and Extracting Packages: ...working... done
+Preparing transaction: - \ | done
+Verifying transaction: - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | done
+Executing transaction: - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / done
+
+To activate this environment, use
+
+     $ source activate acebench
+
+To deactivate an active environment, use
+
+     $ source deactivate
+
+
+CondaError: Run 'conda init' before 'conda activate'
+

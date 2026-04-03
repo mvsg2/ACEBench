@@ -1,0 +1,1333 @@
+========================================
+=== ACEBench QWEN3_8B — Agent ===
+========================================
+Started at: Thu Apr  2 22:09:17 MST 2026
+Job ID: 49887284
+Node: gaudi004
+Model: Qwen/Qwen3-8B
+Categories: agent
++-----------------------------------------------------------------------------+
+| HL-SMI Version:                              hl-1.23.0-fw-62.2.1.1          |
+| Driver Version:                                     1.23.0-2eae87a          |
+| Nic Driver Version:                                 1.23.0-2eae87a          |
+|-------------------------------+----------------------+----------------------+
+| AIP  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncor-Events|
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | AIP-Util  Compute M. |
+|===============================+======================+======================|
+|   0  HL-225              N/A  | 0000:1a:00.0     N/A |                   0  |
+| N/A   30C   P0   77W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   1  HL-225              N/A  | 0000:b3:00.0     N/A |                   0  |
+| N/A   28C   P0   81W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   2  HL-225              N/A  | 0000:19:00.0     N/A |                   0  |
+| N/A   28C   P0   94W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   3  HL-225              N/A  | 0000:43:00.0     N/A |                   0  |
+| N/A   29C   P0   89W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   4  HL-225              N/A  | 0000:b4:00.0     N/A |                   1  |
+| N/A   30C   P0   83W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   5  HL-225              N/A  | 0000:44:00.0     N/A |                   0  |
+| N/A   27C   P0   61W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   6  HL-225              N/A  | 0000:cc:00.0     N/A |                   1  |
+| N/A   30C   P0   97W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   7  HL-225              N/A  | 0000:cd:00.0     N/A |                   1  |
+| N/A   28C   P0   83W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+| Compute Processes:                                               AIP Memory |
+|  AIP       PID   Type   Process name                             Usage      |
+|=============================================================================|
+|   0        N/A   N/A    N/A                                      N/A        |
+|   1        N/A   N/A    N/A                                      N/A        |
+|   2        N/A   N/A    N/A                                      N/A        |
+|   3        N/A   N/A    N/A                                      N/A        |
+|   4        N/A   N/A    N/A                                      N/A        |
+|   5        N/A   N/A    N/A                                      N/A        |
+|   6        N/A   N/A    N/A                                      N/A        |
+|   7        N/A   N/A    N/A                                      N/A        |
++=============================================================================+
+[Gaudi-Diffusion env]
+  PT_HPU_LAZY_MODE=1
+  HABANA_VISIBLE_DEVICES=all
+  HF_HOME=/scratch/vmanda12/my_hf_cache
+  TRANSFORMERS_CACHE=/scratch/vmanda12/my_hf_cache/hub
+  HF_DATASETS_CACHE=/scratch/vmanda12/my_hf_cache/datasets
+  TORCH_HOME=/scratch/vmanda12/my_hf_cache/torch
+  XDG_CACHE_HOME=/scratch/vmanda12/.cache
+  PIP_CACHE_DIR=/scratch/vmanda12/pip-cache
+  TMPDIR=/tmp
+=== Starting vLLM server (QWEN3_8B) ===
+Waiting for vLLM server........... Ready! (90s)
+
+=====================================================================
+This module is only for creating or activating Python environments:
+$ mamba create -n myenv -c conda-forge python=3 <package_name>
+$ source activate myenv
+
+Only run "pip install" after activating an environment.
+Running pip without activating an environment is known to cause issues.
+
+To list available environments:
+$ mamba info --envs
+
+Other uses are not tested. More info: https://links.asu.edu/solpy
+=====================================================================
+
+  
+Creating acebench conda environment...
+
+Looking for: ['python=3.11']
+
+error    libmamba Could not open lockfile '/packages/apps/mamba/2.0.8/pkgs/cache/cache.lock'
+warning  libmamba Cache file "/packages/apps/mamba/2.0.8/pkgs/cache/497deca9.json" was modified by another program
+error    libmamba Could not open lockfile '/packages/apps/mamba/2.0.8/pkgs/cache/cache.lock'
+warning  libmamba Cache file "/packages/apps/mamba/2.0.8/pkgs/cache/09cdf8bf.json" was modified by another program
+Transaction
+
+  Prefix: /home/vmanda12/.conda/envs/acebench
+
+  Updating specs:
+
+   - python=3.11
+
+
+  Package               Version  Build                 Channel           Size
+───────────────────────────────────────────────────────────────────────────────
+  Install:
+───────────────────────────────────────────────────────────────────────────────
+
+  + libzlib               1.3.2  h25fd6f3_2            conda-forge     Cached
+  + libgomp              15.2.0  he0feb66_18           conda-forge     Cached
+  + zstd                  1.5.7  hb78ec9c_6            conda-forge     Cached
+  + _openmp_mutex           4.5  20_gnu                conda-forge     Cached
+  + ld_impl_linux-64     2.45.1  default_hbd61a6d_102  conda-forge     Cached
+  + libgcc               15.2.0  he0feb66_18           conda-forge     Cached
+  + libstdcxx            15.2.0  h934c35e_18           conda-forge     Cached
+  + tk                   8.6.13  noxft_h366c992_103    conda-forge     Cached
+  + libffi                3.5.2  h3435931_0            conda-forge     Cached
+  + libgcc-ng            15.2.0  h69a702a_18           conda-forge     Cached
+  + libuuid                2.42  h5347b49_0            conda-forge     Cached
+  + libnsl                2.0.1  hb9d3cd8_1            conda-forge     Cached
+  + libexpat              2.7.5  hecca717_0            conda-forge     Cached
+  + bzip2                 1.0.8  hda65f42_9            conda-forge     Cached
+  + ncurses                 6.5  h2d0b736_3            conda-forge     Cached
+  + liblzma               5.8.2  hb03c661_0            conda-forge     Cached
+  + icu                    78.3  h33c6efd_0            conda-forge     Cached
+  + libxcrypt            4.4.36  hd590300_1            conda-forge     Cached
+  + readline                8.3  h853b02a_0            conda-forge     Cached
+  + libsqlite            3.52.0  hf4e2dac_0            conda-forge     Cached
+  + tzdata                2025c  hc9c84f9_1            conda-forge     Cached
+  + ca-certificates   2026.2.25  hbd8a1cb_0            conda-forge     Cached
+  + openssl               3.6.1  h35e630c_1            conda-forge     Cached
+  + python              3.11.15  hd63d673_0_cpython    conda-forge     Cached
+  + packaging              26.0  pyhcf101f3_0          conda-forge     Cached
+  + setuptools           82.0.1  pyh332efcf_0          conda-forge     Cached
+  + wheel                0.46.3  pyhd8ed1ab_0          conda-forge     Cached
+  + pip                  26.0.1  pyh8b19718_0          conda-forge     Cached
+
+  Summary:
+
+  Install: 28 packages
+
+  Total download: 0 B
+
+───────────────────────────────────────────────────────────────────────────────
+
+
+
+Downloading and Extracting Packages: ...working... done
+Preparing transaction: - \ | done
+Verifying transaction: - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - done
+Executing transaction: | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | done
+
+To activate this environment, use
+
+     $ source activate acebench
+
+To deactivate an active environment, use
+
+     $ source deactivate
+
+
+CondaError: Run 'conda init' before 'conda activate'
+
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: openai==1.64.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 1)) (1.64.0)
+Requirement already satisfied: google-generativeai==0.8.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 2)) (0.8.3)
+Requirement already satisfied: openpyxl==3.1.5 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 3)) (3.1.5)
+Requirement already satisfied: pandas==2.2.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 4)) (2.2.3)
+Requirement already satisfied: protobuf==5.29.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 5)) (5.29.3)
+Requirement already satisfied: python-dotenv==1.0.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 6)) (1.0.1)
+Requirement already satisfied: tqdm==4.67.1 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from -r requirements.txt (line 7)) (4.67.1)
+Requirement already satisfied: urllib3==2.3.0 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from -r requirements.txt (line 8)) (2.3.0)
+Requirement already satisfied: vllm==0.6.1.post1 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 9)) (0.6.1.post1)
+Requirement already satisfied: wcwidth==0.2.13 in /home/vmanda12/.local/lib/python3.12/site-packages (from -r requirements.txt (line 10)) (0.2.13)
+Requirement already satisfied: anyio<5,>=3.5.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (4.12.1)
+Requirement already satisfied: distro<2,>=1.7.0 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: httpx<1,>=0.23.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (0.28.1)
+Requirement already satisfied: jiter<1,>=0.4.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (0.12.0)
+Requirement already satisfied: pydantic<3,>=1.9.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (2.12.5)
+Requirement already satisfied: sniffio in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: typing-extensions<5,>=4.11 in /home/vmanda12/.local/lib/python3.12/site-packages (from openai==1.64.0->-r requirements.txt (line 1)) (4.15.0)
+Requirement already satisfied: google-ai-generativelanguage==0.6.10 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-generativeai==0.8.3->-r requirements.txt (line 2)) (0.6.10)
+Requirement already satisfied: google-api-core in /home/vmanda12/.local/lib/python3.12/site-packages (from google-generativeai==0.8.3->-r requirements.txt (line 2)) (2.29.0)
+Requirement already satisfied: google-api-python-client in /home/vmanda12/.local/lib/python3.12/site-packages (from google-generativeai==0.8.3->-r requirements.txt (line 2)) (2.188.0)
+Requirement already satisfied: google-auth>=2.15.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-generativeai==0.8.3->-r requirements.txt (line 2)) (2.49.0.dev0)
+Requirement already satisfied: et-xmlfile in /home/vmanda12/.local/lib/python3.12/site-packages (from openpyxl==3.1.5->-r requirements.txt (line 3)) (2.0.0)
+Requirement already satisfied: numpy>=1.26.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from pandas==2.2.3->-r requirements.txt (line 4)) (1.26.4)
+Requirement already satisfied: python-dateutil>=2.8.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from pandas==2.2.3->-r requirements.txt (line 4)) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from pandas==2.2.3->-r requirements.txt (line 4)) (2026.1.post1)
+Requirement already satisfied: tzdata>=2022.7 in /home/vmanda12/.local/lib/python3.12/site-packages (from pandas==2.2.3->-r requirements.txt (line 4)) (2025.3)
+Requirement already satisfied: psutil in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (7.2.2)
+Requirement already satisfied: sentencepiece in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.2.1)
+Requirement already satisfied: requests in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.32.3)
+Requirement already satisfied: py-cpuinfo in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (9.0.0)
+Requirement already satisfied: transformers>=4.43.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (5.5.0)
+Requirement already satisfied: tokenizers>=0.19.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.22.2)
+Requirement already satisfied: fastapi>=0.114.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.135.3)
+Requirement already satisfied: aiohttp in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.13.3)
+Requirement already satisfied: uvicorn[standard] in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.42.0)
+Requirement already satisfied: pillow in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.2.0)
+Requirement already satisfied: prometheus-client>=0.18.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.24.1)
+Requirement already satisfied: prometheus-fastapi-instrumentator>=7.0.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (7.1.0)
+Requirement already satisfied: tiktoken>=0.6.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.12.0)
+Requirement already satisfied: lm-format-enforcer==0.10.6 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.10.6)
+Requirement already satisfied: outlines<0.1,>=0.0.43 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.0.46)
+Requirement already satisfied: filelock>=3.10.4 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.20.3)
+Requirement already satisfied: partial-json-parser in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.2.1.1.post7)
+Requirement already satisfied: pyzmq in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (27.1.0)
+Requirement already satisfied: msgspec in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.20.0)
+Requirement already satisfied: gguf==0.9.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.9.1)
+Requirement already satisfied: importlib-metadata in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (8.7.1)
+Requirement already satisfied: mistral-common>=1.4.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.11.0)
+Requirement already satisfied: pyyaml in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (6.0.3)
+Requirement already satisfied: einops in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.8.2)
+Requirement already satisfied: ray>=2.9 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.54.1)
+Requirement already satisfied: nvidia-ml-py in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (13.595.45)
+Requirement already satisfied: torch==2.4.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.4.0)
+Requirement already satisfied: torchvision==0.19 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.19.0)
+Requirement already satisfied: xformers==0.0.27.post2 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.0.27.post2)
+Requirement already satisfied: vllm-flash-attn==2.6.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.6.1)
+Requirement already satisfied: six>=1.16.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.17.0)
+Requirement already satisfied: proto-plus<2.0.0dev,>=1.22.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-ai-generativelanguage==0.6.10->google-generativeai==0.8.3->-r requirements.txt (line 2)) (1.27.0)
+Requirement already satisfied: interegular>=0.3.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from lm-format-enforcer==0.10.6->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.3.3)
+Requirement already satisfied: packaging in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from lm-format-enforcer==0.10.6->vllm==0.6.1.post1->-r requirements.txt (line 9)) (24.2)
+Requirement already satisfied: sympy in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.14.0)
+Requirement already satisfied: networkx in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.6.1)
+Requirement already satisfied: jinja2 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.1.6)
+Requirement already satisfied: fsspec in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2026.1.0)
+Requirement already satisfied: setuptools in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (75.8.2)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.1.105 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.1.105)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.1.105 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.1.105)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.1.105 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.1.105)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.1.3.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.1.3.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.0.2.54 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (11.0.2.54)
+Requirement already satisfied: nvidia-curand-cu12==10.3.2.106 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (10.3.2.106)
+Requirement already satisfied: nvidia-cusolver-cu12==11.4.5.107 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (11.4.5.107)
+Requirement already satisfied: nvidia-cusparse-cu12==12.1.0.106 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.1.0.106)
+Requirement already satisfied: nvidia-nccl-cu12==2.20.5 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.20.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.1.105 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.1.105)
+Requirement already satisfied: triton==3.0.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.0.0)
+Requirement already satisfied: nvidia-nvjitlink-cu12 in /home/vmanda12/.local/lib/python3.12/site-packages (from nvidia-cusolver-cu12==11.4.5.107->torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (12.9.86)
+Requirement already satisfied: idna>=2.8 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from anyio<5,>=3.5.0->openai==1.64.0->-r requirements.txt (line 1)) (3.10)
+Requirement already satisfied: starlette>=0.46.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from fastapi>=0.114.1->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.52.1)
+Requirement already satisfied: typing-inspection>=0.4.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from fastapi>=0.114.1->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.4.2)
+Requirement already satisfied: annotated-doc>=0.0.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from fastapi>=0.114.1->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.0.4)
+Requirement already satisfied: googleapis-common-protos<2.0.0,>=1.56.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-core->google-generativeai==0.8.3->-r requirements.txt (line 2)) (1.72.0)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2)) (0.4.2)
+Requirement already satisfied: cryptography>=38.0.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2)) (46.0.4)
+Requirement already satisfied: certifi in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from httpx<1,>=0.23.0->openai==1.64.0->-r requirements.txt (line 1)) (2025.1.31)
+Requirement already satisfied: httpcore==1.* in /home/vmanda12/.local/lib/python3.12/site-packages (from httpx<1,>=0.23.0->openai==1.64.0->-r requirements.txt (line 1)) (1.0.9)
+Requirement already satisfied: h11>=0.16 in /home/vmanda12/.local/lib/python3.12/site-packages (from httpcore==1.*->httpx<1,>=0.23.0->openai==1.64.0->-r requirements.txt (line 1)) (0.16.0)
+Requirement already satisfied: jsonschema>=4.21.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from mistral-common>=1.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (4.26.0)
+Requirement already satisfied: pydantic-extra-types>=2.10.5 in /home/vmanda12/.local/lib/python3.12/site-packages (from pydantic-extra-types[pycountry]>=2.10.5->mistral-common>=1.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.11.1)
+Requirement already satisfied: lark in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.3.1)
+Requirement already satisfied: nest-asyncio in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.6.0)
+Requirement already satisfied: cloudpickle in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.1.2)
+Requirement already satisfied: diskcache in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (5.6.3)
+Requirement already satisfied: numba in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.65.0)
+Requirement already satisfied: referencing in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.37.0)
+Requirement already satisfied: datasets in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (4.8.4)
+Requirement already satisfied: pycountry in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (26.2.16)
+Requirement already satisfied: pyairports in /home/vmanda12/.local/lib/python3.12/site-packages (from outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.0.1)
+Requirement already satisfied: annotated-types>=0.6.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from pydantic<3,>=1.9.0->openai==1.64.0->-r requirements.txt (line 1)) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.5 in /home/vmanda12/.local/lib/python3.12/site-packages (from pydantic<3,>=1.9.0->openai==1.64.0->-r requirements.txt (line 1)) (2.41.5)
+Requirement already satisfied: click>=7.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from ray>=2.9->vllm==0.6.1.post1->-r requirements.txt (line 9)) (8.3.1)
+Requirement already satisfied: msgpack<2.0.0,>=1.0.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from ray>=2.9->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.1.2)
+Requirement already satisfied: charset_normalizer<4,>=2 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from requests->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.4.1)
+Requirement already satisfied: regex>=2022.1.18 in /home/vmanda12/.local/lib/python3.12/site-packages (from tiktoken>=0.6.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2026.1.15)
+Requirement already satisfied: huggingface-hub<2.0,>=0.16.4 in /home/vmanda12/.local/lib/python3.12/site-packages (from tokenizers>=0.19.1->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.8.0)
+Requirement already satisfied: typer in /home/vmanda12/.local/lib/python3.12/site-packages (from transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.24.1)
+Requirement already satisfied: safetensors>=0.4.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.7.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (25.4.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (6.7.1)
+Requirement already satisfied: propcache>=0.2.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from aiohttp->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.22.0)
+Requirement already satisfied: httplib2<1.0.0,>=0.19.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-python-client->google-generativeai==0.8.3->-r requirements.txt (line 2)) (0.31.2)
+Requirement already satisfied: google-auth-httplib2<1.0.0,>=0.2.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-python-client->google-generativeai==0.8.3->-r requirements.txt (line 2)) (0.3.0)
+Requirement already satisfied: uritemplate<5,>=3.0.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-python-client->google-generativeai==0.8.3->-r requirements.txt (line 2)) (4.2.0)
+Requirement already satisfied: zipp>=3.20 in /home/vmanda12/.local/lib/python3.12/site-packages (from importlib-metadata->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.23.0)
+Requirement already satisfied: httptools>=0.6.3 in /home/vmanda12/.local/lib/python3.12/site-packages (from uvicorn[standard]->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.7.1)
+Requirement already satisfied: uvloop>=0.15.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from uvicorn[standard]->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.22.1)
+Requirement already satisfied: watchfiles>=0.20 in /home/vmanda12/.local/lib/python3.12/site-packages (from uvicorn[standard]->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.1.1)
+Requirement already satisfied: websockets>=10.4 in /home/vmanda12/.local/lib/python3.12/site-packages (from uvicorn[standard]->vllm==0.6.1.post1->-r requirements.txt (line 9)) (16.0)
+Requirement already satisfied: cffi>=2.0.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from cryptography>=38.0.3->google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2)) (2.0.0)
+Requirement already satisfied: grpcio<2.0.0,>=1.33.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-core[grpc]!=2.0.*,!=2.1.*,!=2.10.*,!=2.2.*,!=2.3.*,!=2.4.*,!=2.5.*,!=2.6.*,!=2.7.*,!=2.8.*,!=2.9.*,<3.0.0dev,>=1.34.1->google-ai-generativelanguage==0.6.10->google-generativeai==0.8.3->-r requirements.txt (line 2)) (1.76.0)
+Requirement already satisfied: grpcio-status<2.0.0,>=1.33.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from google-api-core[grpc]!=2.0.*,!=2.1.*,!=2.10.*,!=2.2.*,!=2.3.*,!=2.4.*,!=2.5.*,!=2.6.*,!=2.7.*,!=2.8.*,!=2.9.*,<3.0.0dev,>=1.34.1->google-ai-generativelanguage==0.6.10->google-generativeai==0.8.3->-r requirements.txt (line 2)) (1.71.2)
+Requirement already satisfied: pyparsing<4,>=3.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from httplib2<1.0.0,>=0.19.0->google-api-python-client->google-generativeai==0.8.3->-r requirements.txt (line 2)) (3.3.2)
+Requirement already satisfied: hf-xet<2.0.0,>=1.4.2 in /home/vmanda12/.local/lib/python3.12/site-packages (from huggingface-hub<2.0,>=0.16.4->tokenizers>=0.19.1->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.4.3)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /home/vmanda12/.local/lib/python3.12/site-packages (from jsonschema>=4.21.1->mistral-common>=1.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2025.9.1)
+Requirement already satisfied: rpds-py>=0.25.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from jsonschema>=4.21.1->mistral-common>=1.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.30.0)
+Requirement already satisfied: pyasn1<0.7.0,>=0.6.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from pyasn1-modules>=0.2.1->google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2)) (0.6.2)
+Requirement already satisfied: pyarrow>=21.0.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (23.0.1)
+Requirement already satisfied: dill<0.4.2,>=0.3.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.4.1)
+Requirement already satisfied: xxhash in /home/vmanda12/.local/lib/python3.12/site-packages (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.6.0)
+Requirement already satisfied: multiprocess<0.70.20 in /home/vmanda12/.local/lib/python3.12/site-packages (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.70.19)
+Requirement already satisfied: MarkupSafe>=2.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from jinja2->torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (3.0.3)
+Requirement already satisfied: llvmlite<0.48,>=0.47.0dev0 in /home/vmanda12/.local/lib/python3.12/site-packages (from numba->outlines<0.1,>=0.0.43->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.47.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /packages/apps/mamba/2.0.8/lib/python3.12/site-packages (from sympy->torch==2.4.0->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.3.0)
+Requirement already satisfied: shellingham>=1.3.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (1.5.4)
+Requirement already satisfied: rich>=12.3.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (14.3.3)
+Requirement already satisfied: pycparser in /home/vmanda12/.local/lib/python3.12/site-packages (from cffi>=2.0.0->cryptography>=38.0.3->google-auth>=2.15.0->google-generativeai==0.8.3->-r requirements.txt (line 2)) (3.0)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from rich>=12.3.0->typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (4.0.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /home/vmanda12/.local/lib/python3.12/site-packages (from rich>=12.3.0->typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (2.20.0)
+Requirement already satisfied: mdurl~=0.1 in /home/vmanda12/.local/lib/python3.12/site-packages (from markdown-it-py>=2.2.0->rich>=12.3.0->typer->transformers>=4.43.2->vllm==0.6.1.post1->-r requirements.txt (line 9)) (0.1.2)
+
+========================================
+=== Running ACEBench generate.py ===
+========================================
+Model: Qwen/Qwen3-8B
+Categories: agent
+Language: en
+Base URL: http://localhost:27284/v1
+Started at: Thu Apr  2 22:11:52 MST 2026
+WARNING 04-02 22:12:02 _custom_ops.py:18] Failed to import from vllm._C with ImportError('libcuda.so.1: cannot open shared object file: No such file or directory')
+Processing Tasks:   0%|          | 0/50 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[A
+
+Processing Messages:   2%|▎         | 1/40 [00:04<03:08,  4.83s/it][A[A
+Processing Messages:   2%|▎         | 1/40 [00:04<03:09,  4.85s/it][A
+Processing Messages:   5%|▌         | 2/40 [00:05<01:36,  2.55s/it][A
+
+Processing Messages:   5%|▌         | 2/40 [00:05<01:36,  2.55s/it][A[A
+
+Processing Messages:   8%|▊         | 3/40 [00:08<01:42,  2.77s/it][A[AProcessing Messages:   8%|▊         | 3/40 [00:09<01:53,  3.08s/it]
+Processing Tasks:   2%|▏         | 1/50 [00:10<08:13, 10.07s/it]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[A
+Processing Messages:   8%|▊         | 3/40 [00:10<02:09,  3.50s/it][AProcessing Messages:   8%|▊         | 3/40 [00:10<02:13,  3.61s/it]
+Processing Tasks:   4%|▍         | 2/50 [00:11<04:03,  5.08s/it]
+
+Processing Messages:   2%|▎         | 1/40 [00:01<00:55,  1.41s/it][A[A
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:   5%|▌         | 2/40 [00:02<00:38,  1.02s/it][A[A
+Processing Messages:   2%|▎         | 1/40 [00:01<00:58,  1.51s/it][A
+Processing Messages:   5%|▌         | 2/40 [00:02<00:39,  1.04s/it][A
+
+Processing Messages:   8%|▊         | 3/40 [00:05<01:11,  1.93s/it][A[AProcessing Messages:   8%|▊         | 3/40 [00:05<01:10,  1.89s/it]
+Processing Tasks:   6%|▌         | 3/50 [00:16<03:55,  5.01s/it]
+Processing Messages:   8%|▊         | 3/40 [00:05<01:14,  2.02s/it][A
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[AProcessing Messages:   8%|▊         | 3/40 [00:05<01:11,  1.93s/it]
+Processing Tasks:   8%|▊         | 4/50 [00:18<02:47,  3.63s/it]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:   2%|▎         | 1/40 [00:09<06:13,  9.59s/it][A[A
+Processing Messages:   2%|▎         | 1/40 [00:08<05:23,  8.30s/it][A
+Processing Messages:   5%|▌         | 2/40 [00:08<02:22,  3.75s/it][A
+
+Processing Messages:   5%|▌         | 2/40 [00:10<02:57,  4.68s/it][A[A
+
+Processing Messages:   8%|▊         | 3/40 [00:15<02:57,  4.81s/it][A[A
+
+Processing Messages:  10%|█         | 4/40 [00:16<01:52,  3.13s/it][A[A
+Processing Messages:   8%|▊         | 3/40 [00:17<03:42,  6.02s/it][A
+
+Processing Messages:  12%|█▎        | 5/40 [00:19<01:51,  3.17s/it][A[A
+Processing Messages:  10%|█         | 4/40 [00:18<02:22,  3.94s/it][A
+
+Processing Messages:  15%|█▌        | 6/40 [00:20<01:18,  2.32s/it][A[A
+Processing Messages:  12%|█▎        | 5/40 [00:24<02:39,  4.57s/it][A
+Processing Messages:  15%|█▌        | 6/40 [00:24<01:49,  3.22s/it][A
+Processing Messages:  18%|█▊        | 7/40 [00:28<01:56,  3.54s/it][A
+
+Processing Messages:  18%|█▊        | 7/40 [00:31<02:54,  5.29s/it][A[A
+Processing Messages:  20%|██        | 8/40 [00:30<01:34,  2.95s/it][A
+
+Processing Messages:  20%|██        | 8/40 [00:32<02:05,  3.92s/it][A[A
+Processing Messages:  22%|██▎       | 9/40 [00:39<02:28,  4.80s/it][A
+
+Processing Messages:  22%|██▎       | 9/40 [00:41<02:49,  5.48s/it][A[A
+Processing Messages:  25%|██▌       | 10/40 [00:40<01:48,  3.62s/it][A
+
+Processing Messages:  25%|██▌       | 10/40 [00:43<02:08,  4.28s/it][A[A
+Processing Messages:  28%|██▊       | 11/40 [00:45<01:57,  4.05s/it][A
+Processing Messages:  30%|███       | 12/40 [00:47<01:35,  3.40s/it][A
+
+Processing Messages:  28%|██▊       | 11/40 [00:51<02:42,  5.59s/it][A[A
+
+Processing Messages:  30%|███       | 12/40 [00:52<01:59,  4.27s/it][A[A
+Processing Messages:  32%|███▎      | 13/40 [00:52<01:43,  3.82s/it][A
+Processing Messages:  35%|███▌      | 14/40 [00:53<01:18,  3.02s/it][A
+Processing Messages:  38%|███▊      | 15/40 [00:57<01:26,  3.45s/it][A
+Processing Messages:  40%|████      | 16/40 [00:58<01:05,  2.75s/it][A
+
+Processing Messages:  32%|███▎      | 13/40 [01:01<02:33,  5.70s/it][A[A
+
+Processing Messages:  35%|███▌      | 14/40 [01:03<01:54,  4.40s/it][A[A
+Processing Messages:  42%|████▎     | 17/40 [01:05<01:31,  3.98s/it][A
+Processing Messages:  45%|████▌     | 18/40 [01:07<01:11,  3.27s/it][A
+Processing Messages:  48%|████▊     | 19/40 [01:12<01:18,  3.72s/it][A
+
+Processing Messages:  38%|███▊      | 15/40 [01:14<02:39,  6.38s/it][A[A
+Processing Messages:  50%|█████     | 20/40 [01:13<01:01,  3.08s/it][A
+
+Processing Messages:  40%|████      | 16/40 [01:15<01:55,  4.83s/it][A[A
+Processing Messages:  52%|█████▎    | 21/40 [01:19<01:12,  3.81s/it][A
+Processing Messages:  55%|█████▌    | 22/40 [01:19<00:52,  2.92s/it][A
+
+Processing Messages:  42%|████▎     | 17/40 [01:26<02:32,  6.63s/it][A[A
+
+Processing Messages:  45%|████▌     | 18/40 [01:27<01:49,  4.96s/it][A[A
+Processing Messages:  57%|█████▊    | 23/40 [01:27<01:13,  4.33s/it][A
+Processing Messages:  60%|██████    | 24/40 [01:28<00:52,  3.29s/it][A
+Processing Messages:  62%|██████▎   | 25/40 [01:33<00:58,  3.91s/it][A
+Processing Messages:  65%|██████▌   | 26/40 [01:35<00:44,  3.18s/it][A
+
+Processing Messages:  48%|████▊     | 19/40 [01:38<02:23,  6.82s/it][A[A
+
+Processing Messages:  50%|█████     | 20/40 [01:40<01:47,  5.39s/it][A[A
+Processing Messages:  68%|██████▊   | 27/40 [01:41<00:52,  4.04s/it][A
+Processing Messages:  70%|███████   | 28/40 [01:43<00:43,  3.59s/it][A
+
+Processing Messages:  52%|█████▎    | 21/40 [01:51<02:11,  6.90s/it][A[A
+Processing Messages:  72%|███████▎  | 29/40 [01:49<00:45,  4.13s/it][A
+
+Processing Messages:  55%|█████▌    | 22/40 [01:52<01:32,  5.14s/it][A[A
+Processing Messages:  75%|███████▌  | 30/40 [01:50<00:32,  3.29s/it][A
+Processing Messages:  78%|███████▊  | 31/40 [01:56<00:36,  4.04s/it][A
+Processing Messages:  80%|████████  | 32/40 [01:57<00:25,  3.13s/it][A
+
+Processing Messages:  57%|█████▊    | 23/40 [02:03<01:58,  6.98s/it][A[A
+
+Processing Messages:  60%|██████    | 24/40 [02:04<01:23,  5.22s/it][A[A
+Processing Messages:  82%|████████▎ | 33/40 [02:06<00:33,  4.77s/it][A
+Processing Messages:  85%|████████▌ | 34/40 [02:07<00:21,  3.67s/it][A
+Processing Messages:  88%|████████▊ | 35/40 [02:12<00:20,  4.20s/it][A
+Processing Messages:  90%|█████████ | 36/40 [02:13<00:13,  3.33s/it][A
+
+Processing Messages:  62%|██████▎   | 25/40 [02:18<01:56,  7.77s/it][A[A
+
+Processing Messages:  65%|██████▌   | 26/40 [02:19<01:20,  5.72s/it][A[A
+Processing Messages:  92%|█████████▎| 37/40 [02:20<00:12,  4.31s/it][A
+Processing Messages:  95%|█████████▌| 38/40 [02:21<00:06,  3.30s/it][A
+Processing Messages:  98%|█████████▊| 39/40 [02:27<00:04,  4.06s/it][A
+Processing Messages: 100%|██████████| 40/40 [02:28<00:00,  3.15s/it][AProcessing Messages: 100%|██████████| 40/40 [02:28<00:00,  3.71s/it]
+Processing Tasks:  10%|█         | 5/50 [02:47<42:15, 56.34s/it]
+
+Processing Messages:  68%|██████▊   | 27/40 [02:30<01:36,  7.42s/it][A[A
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:  70%|███████   | 28/40 [02:31<01:06,  5.51s/it][A[A
+
+Processing Messages:  72%|███████▎  | 29/40 [02:40<01:12,  6.61s/it][A[A
+
+Processing Messages:  75%|███████▌  | 30/40 [02:41<00:49,  4.97s/it][A[A
+Processing Messages:   2%|▎         | 1/40 [00:13<08:43, 13.43s/it][A
+Processing Messages:   5%|▌         | 2/40 [00:14<03:50,  6.06s/it][A
+
+Processing Messages:  78%|███████▊  | 31/40 [02:52<00:59,  6.64s/it][A[A
+Processing Messages:   8%|▊         | 3/40 [00:21<04:04,  6.62s/it][A
+
+Processing Messages:  80%|████████  | 32/40 [02:53<00:40,  5.05s/it][A[A
+Processing Messages:  10%|█         | 4/40 [00:23<02:44,  4.58s/it][A
+Processing Messages:  12%|█▎        | 5/40 [00:24<02:00,  3.45s/it][A
+Processing Messages:  15%|█▌        | 6/40 [00:25<01:25,  2.51s/it][A
+Processing Messages:  18%|█▊        | 7/40 [00:32<02:10,  3.94s/it][A
+Processing Messages:  20%|██        | 8/40 [00:32<01:34,  2.95s/it][A
+Processing Messages:  22%|██▎       | 9/40 [00:33<01:09,  2.23s/it][A
+
+Processing Messages:  82%|████████▎ | 33/40 [03:05<00:48,  6.90s/it][A[A
+Processing Messages:  25%|██▌       | 10/40 [00:34<00:53,  1.77s/it][A
+
+Processing Messages:  85%|████████▌ | 34/40 [03:06<00:30,  5.15s/it][A[A
+Processing Messages:  28%|██▊       | 11/40 [00:40<01:27,  3.02s/it][A
+Processing Messages:  30%|███       | 12/40 [00:41<01:06,  2.38s/it][A
+Processing Messages:  32%|███▎      | 13/40 [00:45<01:22,  3.07s/it][A
+
+Processing Messages:  88%|████████▊ | 35/40 [03:17<00:34,  6.99s/it][A[A
+Processing Messages:  35%|███▌      | 14/40 [00:46<01:01,  2.37s/it][A
+Processing Messages:  38%|███▊      | 15/40 [00:47<00:46,  1.84s/it][A
+
+Processing Messages:  90%|█████████ | 36/40 [03:18<00:20,  5.23s/it][A[A
+Processing Messages:  40%|████      | 16/40 [00:47<00:36,  1.51s/it][A
+Processing Messages:  42%|████▎     | 17/40 [00:52<00:55,  2.41s/it][A
+Processing Messages:  45%|████▌     | 18/40 [00:53<00:42,  1.92s/it][A
+Processing Messages:  48%|████▊     | 19/40 [00:57<00:57,  2.73s/it][A
+Processing Messages:  50%|█████     | 20/40 [00:59<00:46,  2.32s/it][A
+Processing Messages:  52%|█████▎    | 21/40 [00:59<00:34,  1.82s/it][A
+Processing Messages:  55%|█████▌    | 22/40 [01:00<00:26,  1.48s/it][A
+
+Processing Messages:  92%|█████████▎| 37/40 [03:33<00:24,  8.31s/it][A[A
+
+Processing Messages:  95%|█████████▌| 38/40 [03:34<00:12,  6.09s/it][A[A
+Processing Messages:  57%|█████▊    | 23/40 [01:06<00:50,  2.94s/it][A
+Processing Messages:  60%|██████    | 24/40 [01:07<00:36,  2.28s/it][A
+Processing Messages:  62%|██████▎   | 25/40 [01:08<00:26,  1.80s/it][A
+Processing Messages:  65%|██████▌   | 26/40 [01:08<00:20,  1.48s/it][A
+Processing Messages:  68%|██████▊   | 27/40 [01:14<00:33,  2.58s/it][A
+Processing Messages:  70%|███████   | 28/40 [01:15<00:24,  2.07s/it][A
+Processing Messages:  72%|███████▎  | 29/40 [01:15<00:18,  1.66s/it][A
+Processing Messages:  75%|███████▌  | 30/40 [01:16<00:13,  1.39s/it][A
+Processing Messages:  78%|███████▊  | 31/40 [01:17<00:10,  1.18s/it][A
+Processing Messages:  80%|████████  | 32/40 [01:18<00:09,  1.14s/it][A
+Processing Messages:  82%|████████▎ | 33/40 [01:18<00:07,  1.01s/it][A
+
+Processing Messages:  98%|█████████▊| 39/40 [03:50<00:09,  9.02s/it][A[A
+Processing Messages:  85%|████████▌ | 34/40 [01:19<00:06,  1.01s/it][A
+
+Processing Messages: 100%|██████████| 40/40 [03:51<00:00,  6.61s/it][A[AProcessing Messages: 100%|██████████| 40/40 [03:51<00:00,  5.79s/it]
+Processing Tasks:  12%|█▏        | 6/50 [04:09<47:36, 64.93s/it]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[A
+
+Processing Messages:   2%|▎         | 1/40 [00:05<03:46,  5.81s/it][A[A
+
+Processing Messages:   5%|▌         | 2/40 [00:06<01:41,  2.67s/it][A[A
+
+Processing Messages:   8%|▊         | 3/40 [00:08<01:28,  2.40s/it][A[A
+Processing Messages:  88%|████████▊ | 35/40 [01:30<00:19,  3.82s/it][A
+Processing Messages:  90%|█████████ | 36/40 [01:31<00:11,  2.98s/it][A
+
+Processing Messages:  10%|█         | 4/40 [00:09<01:12,  2.01s/it][A[A
+
+Processing Messages:  12%|█▎        | 5/40 [00:13<01:26,  2.46s/it][A[A
+Processing Messages:  92%|█████████▎| 37/40 [01:36<00:10,  3.50s/it][A
+
+Processing Messages:  15%|█▌        | 6/40 [00:14<01:09,  2.05s/it][A[A
+Processing Messages:  95%|█████████▌| 38/40 [01:36<00:05,  2.69s/it][A
+Processing Messages:  98%|█████████▊| 39/40 [01:37<00:02,  2.18s/it][A
+Processing Messages: 100%|██████████| 40/40 [01:38<00:00,  1.76s/it][AProcessing Messages: 100%|██████████| 40/40 [01:38<00:00,  2.46s/it]
+Processing Tasks:  14%|█▍        | 7/50 [04:27<35:32, 49.60s/it]Processing Messages:  15%|█▌        | 6/40 [00:17<01:38,  2.90s/it]
+Processing Tasks:  16%|█▌        | 8/50 [04:28<23:49, 34.03s/it]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[A
+Processing Messages:   2%|▎         | 1/40 [00:10<06:49, 10.49s/it][A
+Processing Messages:   5%|▌         | 2/40 [00:10<02:53,  4.56s/it][A
+
+Processing Messages:   2%|▎         | 1/40 [00:10<06:59, 10.76s/it][A[A
+
+Processing Messages:   5%|▌         | 2/40 [00:11<02:59,  4.71s/it][A[A
+Processing Messages:   8%|▊         | 3/40 [00:15<02:51,  4.62s/it][A
+Processing Messages:  10%|█         | 4/40 [00:16<01:48,  3.02s/it][A
+Processing Messages:  12%|█▎        | 5/40 [00:20<02:05,  3.59s/it][A
+
+Processing Messages:   8%|▊         | 3/40 [00:20<04:07,  6.70s/it][A[A
+Processing Messages:  15%|█▌        | 6/40 [00:21<01:30,  2.67s/it][A
+
+Processing Messages:  10%|█         | 4/40 [00:21<02:37,  4.37s/it][A[A
+
+Processing Messages:  12%|█▎        | 5/40 [00:21<01:45,  3.01s/it][A[A
+
+Processing Messages:  15%|█▌        | 6/40 [00:22<01:18,  2.32s/it][A[A
+Processing Messages:  18%|█▊        | 7/40 [00:25<01:35,  2.89s/it][A
+Processing Messages:  20%|██        | 8/40 [00:25<01:07,  2.11s/it][A
+Processing Messages:  22%|██▎       | 9/40 [00:27<01:05,  2.13s/it][A
+
+Processing Messages:  18%|█▊        | 7/40 [00:26<01:35,  2.89s/it][A[A
+
+Processing Messages:  20%|██        | 8/40 [00:27<01:09,  2.16s/it][A[A
+Processing Messages:  25%|██▌       | 10/40 [00:28<00:50,  1.69s/it][A
+
+Processing Messages:  22%|██▎       | 9/40 [00:28<00:55,  1.78s/it][A[A
+
+Processing Messages:  25%|██▌       | 10/40 [00:29<00:44,  1.49s/it][A[A
+
+Processing Messages:  28%|██▊       | 11/40 [00:29<00:35,  1.21s/it][A[A
+Processing Messages:  28%|██▊       | 11/40 [00:30<00:56,  1.96s/it][A
+
+Processing Messages:  30%|███       | 12/40 [00:30<00:30,  1.10s/it][A[A
+
+Processing Messages:  32%|███▎      | 13/40 [00:31<00:25,  1.06it/s][A[A
+Processing Messages:  30%|███       | 12/40 [00:32<00:48,  1.74s/it][A
+
+Processing Messages:  35%|███▌      | 14/40 [00:32<00:29,  1.12s/it][A[A
+
+Processing Messages:  38%|███▊      | 15/40 [00:33<00:23,  1.04it/s][A[A
+
+Processing Messages:  40%|████      | 16/40 [00:34<00:25,  1.08s/it][A[A
+
+Processing Messages:  42%|████▎     | 17/40 [00:35<00:21,  1.08it/s][A[A
+Processing Messages:  32%|███▎      | 13/40 [00:36<01:08,  2.54s/it][A
+
+Processing Messages:  45%|████▌     | 18/40 [00:36<00:21,  1.03it/s][A[A
+Processing Messages:  35%|███▌      | 14/40 [00:37<00:55,  2.13s/it][A
+
+Processing Messages:  48%|████▊     | 19/40 [00:37<00:20,  1.03it/s][A[A
+
+Processing Messages:  50%|█████     | 20/40 [00:38<00:18,  1.08it/s][A[AProcessing Messages:  35%|███▌      | 14/40 [00:40<01:15,  2.89s/it]
+Processing Tasks:  18%|█▊        | 9/50 [05:08<24:37, 36.05s/it]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:  52%|█████▎    | 21/40 [00:41<00:32,  1.71s/it][A[A
+
+Processing Messages:  55%|█████▌    | 22/40 [00:42<00:27,  1.50s/it][A[A
+Processing Messages:   2%|▎         | 1/40 [00:10<07:02, 10.83s/it][A
+Processing Messages:   5%|▌         | 2/40 [00:11<03:08,  4.96s/it][A
+
+Processing Messages:  57%|█████▊    | 23/40 [00:53<01:14,  4.38s/it][A[A
+Processing Messages:   8%|▊         | 3/40 [00:13<02:16,  3.69s/it][A
+
+Processing Messages:  60%|██████    | 24/40 [00:54<00:54,  3.42s/it][A[A
+Processing Messages:  10%|█         | 4/40 [00:14<01:34,  2.62s/it][A
+Processing Messages:  12%|█▎        | 5/40 [00:15<01:06,  1.89s/it][A
+Processing Messages:  15%|█▌        | 6/40 [00:16<00:55,  1.62s/it][A
+Processing Messages:  18%|█▊        | 7/40 [00:17<00:42,  1.29s/it][A
+Processing Messages:  20%|██        | 8/40 [00:17<00:35,  1.10s/it][A
+
+Processing Messages:  62%|██████▎   | 25/40 [01:00<01:02,  4.19s/it][A[AProcessing Messages:  62%|██████▎   | 25/40 [01:01<00:36,  2.46s/it]
+Processing Tasks:  20%|██        | 10/50 [05:30<21:06, 31.66s/it]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[A
+Processing Messages:  22%|██▎       | 9/40 [00:28<02:08,  4.13s/it][A
+Processing Messages:  25%|██▌       | 10/40 [00:29<01:32,  3.08s/it][A
+Processing Messages:  28%|██▊       | 11/40 [00:29<01:07,  2.32s/it][A
+Processing Messages:  30%|███       | 12/40 [00:30<00:50,  1.80s/it][A
+Processing Messages:  32%|███▎      | 13/40 [00:31<00:38,  1.44s/it][A
+Processing Messages:  35%|███▌      | 14/40 [00:31<00:32,  1.23s/it][A
+
+Processing Messages:   2%|▎         | 1/40 [00:11<07:29, 11.52s/it][A[A
+
+Processing Messages:   5%|▌         | 2/40 [00:12<03:22,  5.32s/it][A[A
+
+Processing Messages:   8%|▊         | 3/40 [00:15<02:29,  4.03s/it][A[A
+
+Processing Messages:  10%|█         | 4/40 [00:15<01:39,  2.77s/it][A[A
+
+Processing Messages:  12%|█▎        | 5/40 [00:18<01:34,  2.71s/it][A[A
+
+Processing Messages:  15%|█▌        | 6/40 [00:19<01:11,  2.10s/it][A[A
+Processing Messages:  38%|███▊      | 15/40 [00:43<01:50,  4.42s/it][A
+
+Processing Messages:  18%|█▊        | 7/40 [00:22<01:21,  2.47s/it][A[A
+Processing Messages:  40%|████      | 16/40 [00:44<01:20,  3.35s/it][A
+
+Processing Messages:  20%|██        | 8/40 [00:23<01:00,  1.88s/it][A[A
+Processing Messages:  42%|████▎     | 17/40 [00:45<01:00,  2.64s/it][A
+Processing Messages:  45%|████▌     | 18/40 [00:46<00:45,  2.05s/it][A
+Processing Messages:  48%|████▊     | 19/40 [00:46<00:34,  1.63s/it][A
+
+Processing Messages:  22%|██▎       | 9/40 [00:26<01:08,  2.21s/it][A[A
+Processing Messages:  50%|█████     | 20/40 [00:48<00:30,  1.53s/it][A
+
+Processing Messages:  25%|██▌       | 10/40 [00:26<00:53,  1.78s/it][A[A
+
+Processing Messages:  28%|██▊       | 11/40 [00:30<01:08,  2.35s/it][A[A
+
+Processing Messages:  30%|███       | 12/40 [00:31<00:52,  1.86s/it][A[A
+
+Processing Messages:  32%|███▎      | 13/40 [00:34<01:03,  2.37s/it][A[A
+
+Processing Messages:  35%|███▌      | 14/40 [00:35<00:49,  1.90s/it][A[A
+Processing Messages:  52%|█████▎    | 21/40 [01:00<01:28,  4.65s/it][A
+
+Processing Messages:  38%|███▊      | 15/40 [00:38<00:57,  2.30s/it][A[A
+Processing Messages:  55%|█████▌    | 22/40 [01:00<01:02,  3.50s/it][A
+
+Processing Messages:  40%|████      | 16/40 [00:39<00:43,  1.82s/it][A[A
+Processing Messages:  57%|█████▊    | 23/40 [01:01<00:46,  2.76s/it][A
+Processing Messages:  60%|██████    | 24/40 [01:02<00:34,  2.13s/it][A
+Processing Messages:  62%|██████▎   | 25/40 [01:03<00:25,  1.69s/it][A
+Processing Messages:  65%|██████▌   | 26/40 [01:04<00:19,  1.39s/it][A
+Processing Messages:  68%|██████▊   | 27/40 [01:04<00:15,  1.17s/it][A
+
+Processing Messages:  42%|████▎     | 17/40 [00:43<00:57,  2.51s/it][A[A
+Processing Messages:  70%|███████   | 28/40 [01:05<00:12,  1.04s/it][A
+
+Processing Messages:  45%|████▌     | 18/40 [00:44<00:43,  1.99s/it][A[A
+Processing Messages:  72%|███████▎  | 29/40 [01:06<00:12,  1.13s/it][A
+Processing Messages:  75%|███████▌  | 30/40 [01:07<00:10,  1.02s/it][A
+Processing Messages:  78%|███████▊  | 31/40 [01:08<00:09,  1.00s/it][A
+Processing Messages:  80%|████████  | 32/40 [01:09<00:07,  1.01it/s][A
+
+Processing Messages:  48%|████▊     | 19/40 [00:48<00:56,  2.67s/it][A[A
+
+Processing Messages:  50%|█████     | 20/40 [00:49<00:40,  2.05s/it][A[A
+
+Processing Messages:  52%|█████▎    | 21/40 [00:52<00:45,  2.41s/it][A[A
+
+Processing Messages:  55%|█████▌    | 22/40 [00:53<00:33,  1.88s/it][A[A
+
+Processing Messages:  57%|█████▊    | 23/40 [00:56<00:37,  2.19s/it][A[A
+
+Processing Messages:  60%|██████    | 24/40 [00:56<00:28,  1.77s/it][A[A
+Processing Messages:  82%|████████▎ | 33/40 [01:21<00:30,  4.40s/it][A
+
+Processing Messages:  62%|██████▎   | 25/40 [01:00<00:33,  2.22s/it][A[A
+
+Processing Messages:  65%|██████▌   | 26/40 [01:01<00:25,  1.83s/it][A[A
+Processing Messages:  85%|████████▌ | 34/40 [01:22<00:20,  3.39s/it][A
+Processing Messages:  88%|████████▊ | 35/40 [01:24<00:13,  2.79s/it][A
+Processing Messages:  90%|█████████ | 36/40 [01:25<00:08,  2.19s/it][A
+Processing Messages:  92%|█████████▎| 37/40 [01:26<00:05,  1.83s/it][A
+Processing Messages:  95%|█████████▌| 38/40 [01:26<00:02,  1.49s/it][A
+Processing Messages:  98%|█████████▊| 39/40 [01:27<00:01,  1.34s/it][A
+
+Processing Messages:  68%|██████▊   | 27/40 [01:06<00:36,  2.80s/it][A[A
+
+Processing Messages:  70%|███████   | 28/40 [01:06<00:26,  2.19s/it][A[A
+Processing Messages: 100%|██████████| 40/40 [01:28<00:00,  1.24s/it][AProcessing Messages: 100%|██████████| 40/40 [01:28<00:00,  2.22s/it]
+Processing Tasks:  22%|██▏       | 11/50 [06:38<27:46, 42.72s/it]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:  72%|███████▎  | 29/40 [01:10<00:27,  2.54s/it][A[A
+
+Processing Messages:  75%|███████▌  | 30/40 [01:11<00:19,  1.98s/it][A[A
+
+Processing Messages:  78%|███████▊  | 31/40 [01:14<00:21,  2.36s/it][A[A
+Processing Messages:   2%|▎         | 1/40 [00:06<04:12,  6.48s/it][A
+Processing Messages:   5%|▌         | 2/40 [00:07<02:01,  3.19s/it][A
+
+Processing Messages:  80%|████████  | 32/40 [01:15<00:15,  1.93s/it][A[A
+
+Processing Messages:  82%|████████▎ | 33/40 [01:19<00:17,  2.53s/it][A[A
+Processing Messages:   8%|▊         | 3/40 [00:11<02:21,  3.81s/it][A
+Processing Messages:  10%|█         | 4/40 [00:12<01:29,  2.48s/it][A
+
+Processing Messages:  85%|████████▌ | 34/40 [01:20<00:12,  2.09s/it][A[A
+Processing Messages:  12%|█▎        | 5/40 [00:15<01:37,  2.78s/it][A
+
+Processing Messages:  88%|████████▊ | 35/40 [01:23<00:12,  2.54s/it][A[A
+Processing Messages:  15%|█▌        | 6/40 [00:16<01:10,  2.08s/it][A
+
+Processing Messages:  90%|█████████ | 36/40 [01:24<00:08,  2.08s/it][A[A
+
+Processing Messages:  92%|█████████▎| 37/40 [01:28<00:07,  2.54s/it][A[A
+Processing Messages:  18%|█▊        | 7/40 [00:21<01:37,  2.97s/it][A
+
+Processing Messages:  95%|█████████▌| 38/40 [01:29<00:04,  2.04s/it][A[A
+Processing Messages:  20%|██        | 8/40 [00:21<01:08,  2.14s/it][A
+
+Processing Messages:  98%|█████████▊| 39/40 [01:32<00:02,  2.51s/it][A[A
+Processing Messages:  22%|██▎       | 9/40 [00:25<01:22,  2.65s/it][A
+
+Processing Messages: 100%|██████████| 40/40 [01:33<00:00,  2.01s/it][A[AProcessing Messages: 100%|██████████| 40/40 [01:33<00:00,  2.34s/it]
+Processing Tasks:  24%|██▍       | 12/50 [07:05<23:58, 37.85s/it]
+Processing Messages:  25%|██▌       | 10/40 [00:26<01:01,  2.05s/it][A
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[A
+Processing Messages:  28%|██▊       | 11/40 [00:29<01:12,  2.51s/it][A
+Processing Messages:  30%|███       | 12/40 [00:30<00:53,  1.90s/it][A
+
+Processing Messages:   2%|▎         | 1/40 [00:04<02:48,  4.31s/it][A[A
+
+Processing Messages:   5%|▌         | 2/40 [00:04<01:17,  2.04s/it][A[A
+Processing Messages:  32%|███▎      | 13/40 [00:33<01:07,  2.49s/it][A
+
+Processing Messages:   8%|▊         | 3/40 [00:07<01:32,  2.51s/it][A[A
+Processing Messages:  35%|███▌      | 14/40 [00:34<00:51,  1.99s/it][A
+
+Processing Messages:  10%|█         | 4/40 [00:08<01:06,  1.84s/it][A[A
+Processing Messages:  38%|███▊      | 15/40 [00:37<00:55,  2.22s/it][A
+Processing Messages:  40%|████      | 16/40 [00:38<00:41,  1.73s/it][A
+Processing Messages:  42%|████▎     | 17/40 [00:41<00:49,  2.17s/it][A
+Processing Messages:  45%|████▌     | 18/40 [00:41<00:36,  1.65s/it][A
+Processing Messages:  48%|████▊     | 19/40 [00:44<00:42,  2.01s/it][A
+Processing Messages:  50%|█████     | 20/40 [00:45<00:31,  1.57s/it][A
+
+Processing Messages:  12%|█▎        | 5/40 [00:20<03:10,  5.45s/it][A[A
+Processing Messages:  52%|█████▎    | 21/40 [00:48<00:37,  1.96s/it][A
+Processing Messages:  55%|█████▌    | 22/40 [00:48<00:28,  1.57s/it][A
+
+Processing Messages:  15%|█▌        | 6/40 [00:22<02:23,  4.22s/it][A[A
+
+Processing Messages:  18%|█▊        | 7/40 [00:22<01:40,  3.03s/it][A[A
+
+Processing Messages:  20%|██        | 8/40 [00:23<01:14,  2.34s/it][A[A
+Processing Messages:  57%|█████▊    | 23/40 [00:52<00:36,  2.17s/it][A
+Processing Messages:  60%|██████    | 24/40 [00:52<00:27,  1.69s/it][A
+
+Processing Messages:  22%|██▎       | 9/40 [00:28<01:31,  2.94s/it][A[A
+Processing Messages:  62%|██████▎   | 25/40 [00:55<00:30,  2.04s/it][A
+
+Processing Messages:  25%|██▌       | 10/40 [00:28<01:07,  2.26s/it][A[A
+Processing Messages:  65%|██████▌   | 26/40 [00:56<00:22,  1.60s/it][A
+
+Processing Messages:  28%|██▊       | 11/40 [00:29<00:50,  1.74s/it][A[A
+
+Processing Messages:  30%|███       | 12/40 [00:30<00:40,  1.44s/it][A[A
+Processing Messages:  68%|██████▊   | 27/40 [00:59<00:27,  2.09s/it][A
+Processing Messages:  70%|███████   | 28/40 [01:00<00:19,  1.62s/it][A
+
+Processing Messages:  32%|███▎      | 13/40 [00:34<01:00,  2.22s/it][A[A
+
+Processing Messages:  35%|███▌      | 14/40 [00:35<00:48,  1.86s/it][A[A
+
+Processing Messages:  38%|███▊      | 15/40 [00:35<00:38,  1.55s/it][A[A
+Processing Messages:  72%|███████▎  | 29/40 [01:03<00:23,  2.11s/it][A
+
+Processing Messages:  40%|████      | 16/40 [00:36<00:30,  1.29s/it][A[A
+Processing Messages:  75%|███████▌  | 30/40 [01:03<00:16,  1.66s/it][A
+
+Processing Messages:  42%|████▎     | 17/40 [00:37<00:27,  1.20s/it][A[A
+
+Processing Messages:  45%|████▌     | 18/40 [00:38<00:25,  1.14s/it][A[A
+
+Processing Messages:  48%|████▊     | 19/40 [00:39<00:22,  1.05s/it][A[A
+
+Processing Messages:  50%|█████     | 20/40 [00:40<00:19,  1.04it/s][A[A
+Processing Messages:  78%|███████▊  | 31/40 [01:07<00:19,  2.16s/it][A
+Processing Messages:  80%|████████  | 32/40 [01:07<00:13,  1.67s/it][A
+Processing Messages:  82%|████████▎ | 33/40 [01:10<00:14,  2.04s/it][A
+
+Processing Messages:  52%|█████▎    | 21/40 [00:43<00:33,  1.76s/it][A[A
+Processing Messages:  85%|████████▌ | 34/40 [01:11<00:09,  1.61s/it][A
+
+Processing Messages:  55%|█████▌    | 22/40 [00:44<00:27,  1.55s/it][A[A
+
+Processing Messages:  57%|█████▊    | 23/40 [00:45<00:23,  1.38s/it][A[A
+
+Processing Messages:  60%|██████    | 24/40 [00:46<00:19,  1.23s/it][A[A
+
+Processing Messages:  62%|██████▎   | 25/40 [00:47<00:15,  1.05s/it][A[A
+Processing Messages:  88%|████████▊ | 35/40 [01:15<00:11,  2.31s/it][A
+
+Processing Messages:  65%|██████▌   | 26/40 [00:48<00:14,  1.05s/it][A[A
+Processing Messages:  90%|█████████ | 36/40 [01:16<00:07,  1.88s/it][A
+Processing Messages:  92%|█████████▎| 37/40 [01:19<00:06,  2.29s/it][A
+
+Processing Messages:  68%|██████▊   | 27/40 [00:52<00:24,  1.92s/it][A[A
+Processing Messages:  95%|█████████▌| 38/40 [01:19<00:03,  1.77s/it][A
+
+Processing Messages:  70%|███████   | 28/40 [00:53<00:18,  1.57s/it][A[A
+Processing Messages:  98%|█████████▊| 39/40 [01:23<00:02,  2.33s/it][A
+
+Processing Messages:  72%|███████▎  | 29/40 [00:56<00:24,  2.22s/it][A[A
+Processing Messages: 100%|██████████| 40/40 [01:23<00:00,  1.76s/it][AProcessing Messages: 100%|██████████| 40/40 [01:23<00:00,  2.10s/it]
+Processing Tasks:  26%|██▌       | 13/50 [08:03<27:06, 43.96s/it]
+
+Processing Messages:  75%|███████▌  | 30/40 [00:57<00:17,  1.75s/it][A[A
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:  78%|███████▊  | 31/40 [01:00<00:19,  2.22s/it][A[A
+
+Processing Messages:  80%|████████  | 32/40 [01:01<00:14,  1.76s/it][A[A
+Processing Messages:   2%|▎         | 1/40 [00:05<03:25,  5.28s/it][A
+Processing Messages:   5%|▌         | 2/40 [00:05<01:37,  2.58s/it][A
+
+Processing Messages:  82%|████████▎ | 33/40 [01:05<00:16,  2.41s/it][A[A
+
+Processing Messages:  85%|████████▌ | 34/40 [01:06<00:12,  2.04s/it][A[A
+Processing Messages:   8%|▊         | 3/40 [00:09<01:55,  3.13s/it][A
+Processing Messages:  10%|█         | 4/40 [00:10<01:17,  2.14s/it][A
+
+Processing Messages:  88%|████████▊ | 35/40 [01:10<00:13,  2.61s/it][A[A
+Processing Messages:  12%|█▎        | 5/40 [00:12<01:20,  2.30s/it][A
+Processing Messages:  15%|█▌        | 6/40 [00:13<00:59,  1.75s/it][A
+
+Processing Messages:  90%|█████████ | 36/40 [01:12<00:09,  2.35s/it][A[A
+
+Processing Messages:  92%|█████████▎| 37/40 [01:13<00:06,  2.00s/it][A[A
+
+Processing Messages:  95%|█████████▌| 38/40 [01:14<00:03,  1.61s/it][A[A
+Processing Messages:  18%|█▊        | 7/40 [00:19<01:44,  3.18s/it][A
+
+Processing Messages:  98%|█████████▊| 39/40 [01:18<00:02,  2.30s/it][A[A
+Processing Messages:  20%|██        | 8/40 [00:20<01:18,  2.45s/it][A
+
+Processing Messages: 100%|██████████| 40/40 [01:19<00:00,  1.92s/it][A[AProcessing Messages: 100%|██████████| 40/40 [01:19<00:00,  1.98s/it]
+Processing Tasks:  28%|██▊       | 14/50 [08:25<22:25, 37.37s/it]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[A
+Processing Messages:  22%|██▎       | 9/40 [00:26<01:46,  3.43s/it][A
+Processing Messages:  25%|██▌       | 10/40 [00:26<01:16,  2.53s/it][A
+
+Processing Messages:   2%|▎         | 1/40 [00:05<03:36,  5.55s/it][A[A
+
+Processing Messages:   5%|▌         | 2/40 [00:06<01:42,  2.71s/it][A[A
+
+Processing Messages:   8%|▊         | 3/40 [00:09<01:42,  2.76s/it][A[A
+
+Processing Messages:  10%|█         | 4/40 [00:09<01:08,  1.91s/it][A[A
+
+Processing Messages:  12%|█▎        | 5/40 [00:11<01:06,  1.90s/it][A[AProcessing Messages:  25%|██▌       | 10/40 [00:34<01:43,  3.45s/it]
+Processing Tasks:  30%|███       | 15/50 [08:38<17:34, 30.13s/it]
+
+Processing Messages:  15%|█▌        | 6/40 [00:12<00:53,  1.58s/it][A[A
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+Processing Messages:   2%|▎         | 1/40 [00:02<01:34,  2.41s/it][A
+
+Processing Messages:  18%|█▊        | 7/40 [00:16<01:16,  2.32s/it][A[A
+Processing Messages:   5%|▌         | 2/40 [00:03<00:57,  1.51s/it][A
+
+Processing Messages:  20%|██        | 8/40 [00:18<01:10,  2.19s/it][A[A
+Processing Messages:   8%|▊         | 3/40 [00:05<01:00,  1.63s/it][A
+Processing Messages:  10%|█         | 4/40 [00:05<00:45,  1.25s/it][A
+
+Processing Messages:  22%|██▎       | 9/40 [00:22<01:23,  2.70s/it][A[A
+
+Processing Messages:  25%|██▌       | 10/40 [00:22<01:03,  2.12s/it][A[A
+Processing Messages:  12%|█▎        | 5/40 [00:10<01:28,  2.52s/it][AProcessing Messages:  12%|█▎        | 5/40 [00:11<01:17,  2.21s/it]
+Processing Tasks:  32%|███▏      | 16/50 [08:50<13:56, 24.61s/it]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+Processing Messages:   2%|▎         | 1/40 [00:02<01:34,  2.41s/it][A
+
+Processing Messages:  28%|██▊       | 11/40 [00:27<01:23,  2.86s/it][A[A
+
+Processing Messages:  30%|███       | 12/40 [00:28<01:00,  2.16s/it][A[A
+Processing Messages:   5%|▌         | 2/40 [00:03<00:56,  1.50s/it][A
+Processing Messages:   8%|▊         | 3/40 [00:05<01:03,  1.72s/it][A
+Processing Messages:  10%|█         | 4/40 [00:05<00:48,  1.33s/it][A
+
+Processing Messages:  32%|███▎      | 13/40 [00:33<01:28,  3.29s/it][A[A
+
+Processing Messages:  35%|███▌      | 14/40 [00:34<01:04,  2.48s/it][A[AProcessing Messages:  35%|███▌      | 14/40 [00:37<01:09,  2.68s/it]
+Processing Tasks:  34%|███▍      | 17/50 [09:03<11:39, 21.19s/it]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[A
+Processing Messages:  12%|█▎        | 5/40 [00:14<02:12,  3.79s/it][AProcessing Messages:  12%|█▎        | 5/40 [00:14<01:43,  2.95s/it]
+Processing Tasks:  36%|███▌      | 18/50 [09:05<08:15, 15.49s/it]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:   2%|▎         | 1/40 [00:02<01:37,  2.49s/it][A[A
+
+Processing Messages:   5%|▌         | 2/40 [00:03<01:01,  1.62s/it][A[A
+Processing Messages:   2%|▎         | 1/40 [00:02<01:37,  2.51s/it][A
+Processing Messages:   5%|▌         | 2/40 [00:03<00:54,  1.43s/it][A
+
+Processing Messages:   8%|▊         | 3/40 [00:05<01:05,  1.77s/it][A[A
+
+Processing Messages:  10%|█         | 4/40 [00:06<00:48,  1.35s/it][A[A
+Processing Messages:   8%|▊         | 3/40 [00:05<01:04,  1.74s/it][A
+Processing Messages:  10%|█         | 4/40 [00:05<00:47,  1.31s/it][A
+
+Processing Messages:  12%|█▎        | 5/40 [00:13<02:01,  3.46s/it][A[AProcessing Messages:  12%|█▎        | 5/40 [00:13<01:37,  2.79s/it]
+Processing Tasks:  38%|███▊      | 19/50 [09:18<07:33, 14.63s/it]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[A
+
+Processing Messages:   2%|▎         | 1/40 [00:01<01:14,  1.90s/it][A[A
+
+Processing Messages:   5%|▌         | 2/40 [00:02<00:46,  1.24s/it][A[AProcessing Messages:  10%|█         | 4/40 [00:17<02:33,  4.26s/it]
+Processing Tasks:  40%|████      | 20/50 [09:23<05:53, 11.79s/it]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:   8%|▊         | 3/40 [00:06<01:33,  2.52s/it][A[A
+
+Processing Messages:  10%|█         | 4/40 [00:07<01:11,  1.99s/it][A[A
+Processing Messages:   2%|▎         | 1/40 [00:04<03:12,  4.94s/it][A
+Processing Messages:   5%|▌         | 2/40 [00:05<01:30,  2.39s/it][A
+Processing Messages:   8%|▊         | 3/40 [00:09<01:48,  2.92s/it][A
+Processing Messages:  10%|█         | 4/40 [00:10<01:23,  2.31s/it][A
+
+Processing Messages:  12%|█▎        | 5/40 [00:16<02:31,  4.33s/it][A[A
+
+Processing Messages:  15%|█▌        | 6/40 [00:19<02:12,  3.91s/it][A[A
+Processing Messages:  12%|█▎        | 5/40 [00:17<02:16,  3.90s/it][A
+Processing Messages:  15%|█▌        | 6/40 [00:20<02:06,  3.71s/it][A
+
+Processing Messages:  18%|█▊        | 7/40 [00:25<02:34,  4.68s/it][A[A
+
+Processing Messages:  20%|██        | 8/40 [00:26<01:52,  3.53s/it][A[A
+
+Processing Messages:  22%|██▎       | 9/40 [00:33<02:24,  4.65s/it][A[A
+
+Processing Messages:  25%|██▌       | 10/40 [00:34<01:46,  3.54s/it][A[A
+Processing Messages:  18%|█▊        | 7/40 [00:32<03:26,  6.25s/it][A
+
+Processing Messages:  28%|██▊       | 11/40 [00:37<01:33,  3.22s/it][A[A
+
+Processing Messages:  30%|███       | 12/40 [00:38<01:09,  2.50s/it][A[A
+Processing Messages:  20%|██        | 8/40 [00:34<02:44,  5.13s/it][A
+
+Processing Messages:  32%|███▎      | 13/40 [00:43<01:32,  3.44s/it][A[A
+Processing Messages:  22%|██▎       | 9/40 [00:41<02:58,  5.75s/it][A
+
+Processing Messages:  35%|███▌      | 14/40 [00:47<01:28,  3.40s/it][A[A
+Processing Messages:  25%|██▌       | 10/40 [00:43<02:10,  4.35s/it][A
+
+Processing Messages:  38%|███▊      | 15/40 [00:50<01:27,  3.51s/it][A[A
+
+Processing Messages:  40%|████      | 16/40 [00:51<01:04,  2.69s/it][A[AProcessing Messages:  40%|████      | 16/40 [00:56<01:24,  3.53s/it]
+Processing Tasks:  42%|████▏     | 21/50 [10:16<11:36, 24.02s/it]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[A
+Processing Messages:  28%|██▊       | 11/40 [00:53<02:59,  6.18s/it][A
+Processing Messages:  30%|███       | 12/40 [00:54<02:10,  4.67s/it][A
+
+Processing Messages:   2%|▎         | 1/40 [00:04<03:09,  4.85s/it][A[A
+
+Processing Messages:   5%|▌         | 2/40 [00:05<01:33,  2.46s/it][A[A
+Processing Messages:  32%|███▎      | 13/40 [00:58<01:57,  4.34s/it][A
+Processing Messages:  35%|███▌      | 14/40 [00:58<01:24,  3.25s/it][A
+Processing Messages:  38%|███▊      | 15/40 [01:02<01:25,  3.40s/it][A
+Processing Messages:  40%|████      | 16/40 [01:03<01:06,  2.76s/it][A
+
+Processing Messages:   8%|▊         | 3/40 [00:13<02:56,  4.78s/it][A[A
+
+Processing Messages:  10%|█         | 4/40 [00:14<01:57,  3.27s/it][A[A
+Processing Messages:  42%|████▎     | 17/40 [01:08<01:15,  3.27s/it][A
+Processing Messages:  45%|████▌     | 18/40 [01:11<01:11,  3.23s/it][A
+
+Processing Messages:  12%|█▎        | 5/40 [00:25<03:37,  6.22s/it][A[A
+Processing Messages:  48%|████▊     | 19/40 [01:20<01:41,  4.81s/it][A
+
+Processing Messages:  15%|█▌        | 6/40 [00:27<02:42,  4.79s/it][A[A
+Processing Messages:  50%|█████     | 20/40 [01:21<01:13,  3.66s/it][A
+Processing Messages:  52%|█████▎    | 21/40 [01:24<01:06,  3.48s/it][AProcessing Messages:  52%|█████▎    | 21/40 [01:26<01:18,  4.11s/it]
+Processing Tasks:  44%|████▍     | 22/50 [10:50<12:40, 27.15s/it]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:  18%|█▊        | 7/40 [00:38<03:44,  6.81s/it][A[A
+
+Processing Messages:  20%|██        | 8/40 [00:39<02:36,  4.88s/it][A[A
+
+Processing Messages:  22%|██▎       | 9/40 [00:45<02:40,  5.19s/it][A[A
+Processing Messages:   2%|▎         | 1/40 [00:10<07:01, 10.82s/it][A
+Processing Messages:   5%|▌         | 2/40 [00:12<03:23,  5.35s/it][A
+
+Processing Messages:  25%|██▌       | 10/40 [00:47<02:08,  4.27s/it][A[A
+Processing Messages:   8%|▊         | 3/40 [00:15<02:35,  4.21s/it][A
+Processing Messages:  10%|█         | 4/40 [00:16<01:44,  2.89s/it][A
+
+Processing Messages:  28%|██▊       | 11/40 [00:52<02:15,  4.67s/it][A[A
+
+Processing Messages:  30%|███       | 12/40 [00:54<01:47,  3.84s/it][A[A
+Processing Messages:  12%|█▎        | 5/40 [00:21<02:16,  3.89s/it][A
+Processing Messages:  15%|█▌        | 6/40 [00:22<01:34,  2.78s/it][A
+Processing Messages:  18%|█▊        | 7/40 [00:24<01:24,  2.58s/it][A
+Processing Messages:  20%|██        | 8/40 [00:26<01:12,  2.26s/it][A
+
+Processing Messages:  32%|███▎      | 13/40 [01:01<02:06,  4.67s/it][A[A
+Processing Messages:  22%|██▎       | 9/40 [00:28<01:14,  2.42s/it][A
+Processing Messages:  25%|██▌       | 10/40 [00:29<00:57,  1.90s/it][A
+
+Processing Messages:  35%|███▌      | 14/40 [01:04<01:50,  4.23s/it][A[A
+
+Processing Messages:  38%|███▊      | 15/40 [01:08<01:44,  4.17s/it][A[A
+
+Processing Messages:  40%|████      | 16/40 [01:10<01:25,  3.58s/it][A[A
+
+Processing Messages:  42%|████▎     | 17/40 [01:15<01:30,  3.92s/it][A[A
+Processing Messages:  28%|██▊       | 11/40 [00:41<02:26,  5.06s/it][A
+
+Processing Messages:  45%|████▌     | 18/40 [01:17<01:09,  3.16s/it][A[A
+Processing Messages:  30%|███       | 12/40 [00:44<02:01,  4.34s/it][A
+Processing Messages:  32%|███▎      | 13/40 [00:49<02:03,  4.58s/it][A
+
+Processing Messages:  48%|████▊     | 19/40 [01:24<01:36,  4.60s/it][A[A
+
+Processing Messages:  50%|█████     | 20/40 [01:26<01:11,  3.57s/it][A[A
+Processing Messages:  35%|███▌      | 14/40 [00:52<01:46,  4.08s/it][A
+Processing Messages:  38%|███▊      | 15/40 [00:56<01:41,  4.05s/it][A
+Processing Messages:  40%|████      | 16/40 [00:57<01:17,  3.22s/it][A
+
+Processing Messages:  52%|█████▎    | 21/40 [01:35<01:39,  5.23s/it][A[A
+Processing Messages:  42%|████▎     | 17/40 [01:02<01:23,  3.61s/it][AProcessing Messages:  52%|█████▎    | 21/40 [01:37<01:28,  4.66s/it]
+Processing Tasks:  46%|████▌     | 23/50 [11:54<17:11, 38.21s/it]Processing Messages:  42%|████▎     | 17/40 [01:04<01:26,  3.77s/it]
+Processing Tasks:  48%|████▊     | 24/50 [11:55<11:40, 26.93s/it]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[A
+Processing Messages:   2%|▎         | 1/40 [00:06<04:09,  6.40s/it][A
+Processing Messages:   5%|▌         | 2/40 [00:07<02:03,  3.25s/it][A
+
+Processing Messages:   2%|▎         | 1/40 [00:07<05:06,  7.86s/it][A[A
+
+Processing Messages:   5%|▌         | 2/40 [00:08<02:21,  3.72s/it][A[A
+
+Processing Messages:   8%|▊         | 3/40 [00:11<01:55,  3.11s/it][A[A
+
+Processing Messages:  10%|█         | 4/40 [00:11<01:17,  2.15s/it][A[A
+Processing Messages:   8%|▊         | 3/40 [00:14<02:58,  4.83s/it][A
+Processing Messages:  10%|█         | 4/40 [00:15<01:59,  3.32s/it][A
+Processing Messages:  12%|█▎        | 5/40 [00:19<02:14,  3.86s/it][A
+Processing Messages:  15%|█▌        | 6/40 [00:20<01:37,  2.87s/it][A
+
+Processing Messages:  12%|█▎        | 5/40 [00:22<03:07,  5.35s/it][A[A
+
+Processing Messages:  15%|█▌        | 6/40 [00:23<02:11,  3.85s/it][A[A
+Processing Messages:  18%|█▊        | 7/40 [00:25<01:53,  3.44s/it][A
+Processing Messages:  20%|██        | 8/40 [00:26<01:27,  2.73s/it][A
+
+Processing Messages:  18%|█▊        | 7/40 [00:27<02:11,  3.98s/it][A[A
+
+Processing Messages:  20%|██        | 8/40 [00:28<01:36,  3.01s/it][A[A
+Processing Messages:  22%|██▎       | 9/40 [00:31<01:39,  3.22s/it][A
+Processing Messages:  25%|██▌       | 10/40 [00:31<01:14,  2.48s/it][A
+
+Processing Messages:  22%|██▎       | 9/40 [00:35<02:12,  4.28s/it][A[A
+Processing Messages:  28%|██▊       | 11/40 [00:36<01:32,  3.20s/it][A
+
+Processing Messages:  25%|██▌       | 10/40 [00:36<01:35,  3.20s/it][A[A
+Processing Messages:  30%|███       | 12/40 [00:37<01:09,  2.48s/it][A
+
+Processing Messages:  28%|██▊       | 11/40 [00:41<01:45,  3.63s/it][A[A
+Processing Messages:  32%|███▎      | 13/40 [00:42<01:27,  3.26s/it][A
+
+Processing Messages:  30%|███       | 12/40 [00:41<01:16,  2.72s/it][A[A
+Processing Messages:  35%|███▌      | 14/40 [00:45<01:19,  3.07s/it][A
+
+Processing Messages:  32%|███▎      | 13/40 [00:46<01:26,  3.19s/it][A[A
+
+Processing Messages:  35%|███▌      | 14/40 [00:46<01:03,  2.43s/it][A[A
+Processing Messages:  38%|███▊      | 15/40 [00:51<01:39,  3.96s/it][A
+
+Processing Messages:  38%|███▊      | 15/40 [00:51<01:17,  3.10s/it][A[A
+Processing Messages:  40%|████      | 16/40 [00:52<01:16,  3.20s/it][A
+
+Processing Messages:  40%|████      | 16/40 [00:52<00:58,  2.45s/it][A[A
+Processing Messages:  42%|████▎     | 17/40 [00:57<01:21,  3.56s/it][A
+
+Processing Messages:  42%|████▎     | 17/40 [00:56<01:08,  2.96s/it][A[A
+Processing Messages:  45%|████▌     | 18/40 [00:57<01:00,  2.73s/it][A
+
+Processing Messages:  45%|████▌     | 18/40 [00:57<00:53,  2.44s/it][A[A
+Processing Messages:  48%|████▊     | 19/40 [01:01<01:01,  2.94s/it][AProcessing Messages:  45%|████▌     | 18/40 [01:01<01:14,  3.41s/it]
+Processing Tasks:  50%|█████     | 25/50 [12:57<15:36, 37.45s/it]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[A
+Processing Messages:  50%|█████     | 20/40 [01:05<01:03,  3.18s/it][A
+
+Processing Messages:   2%|▎         | 1/40 [00:06<03:56,  6.05s/it][A[A
+
+Processing Messages:   5%|▌         | 2/40 [00:06<01:49,  2.89s/it][A[A
+Processing Messages:  52%|█████▎    | 21/40 [01:10<01:12,  3.81s/it][A
+
+Processing Messages:   8%|▊         | 3/40 [00:12<02:35,  4.21s/it][A[A
+
+Processing Messages:  10%|█         | 4/40 [00:13<01:44,  2.89s/it][A[A
+Processing Messages:  55%|█████▌    | 22/40 [01:16<01:19,  4.44s/it][A
+Processing Messages:  57%|█████▊    | 23/40 [01:20<01:15,  4.45s/it][A
+Processing Messages:  60%|██████    | 24/40 [01:22<00:57,  3.59s/it][A
+
+Processing Messages:  12%|█▎        | 5/40 [00:23<03:16,  5.61s/it][A[A
+
+Processing Messages:  15%|█▌        | 6/40 [00:24<02:15,  4.00s/it][A[A
+Processing Messages:  62%|██████▎   | 25/40 [01:28<01:05,  4.37s/it][AProcessing Messages:  62%|██████▎   | 25/40 [01:30<00:54,  3.63s/it]
+Processing Tasks:  52%|█████▏    | 26/50 [13:26<13:57, 34.88s/it]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:  18%|█▊        | 7/40 [00:33<03:07,  5.68s/it][A[A
+
+Processing Messages:  20%|██        | 8/40 [00:34<02:14,  4.19s/it][A[A
+Processing Messages:   2%|▎         | 1/40 [00:06<04:15,  6.55s/it][A
+Processing Messages:   5%|▌         | 2/40 [00:07<02:05,  3.31s/it][A
+Processing Messages:   8%|▊         | 3/40 [00:10<01:59,  3.22s/it][A
+
+Processing Messages:  22%|██▎       | 9/40 [00:39<02:15,  4.39s/it][A[AProcessing Messages:  22%|██▎       | 9/40 [00:40<02:19,  4.52s/it]
+Processing Tasks:  54%|█████▍    | 27/50 [13:38<10:47, 28.15s/it]
+Processing Messages:  10%|█         | 4/40 [00:12<01:35,  2.66s/it][A
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[A
+Processing Messages:  12%|█▎        | 5/40 [00:15<01:37,  2.78s/it][A
+Processing Messages:  15%|█▌        | 6/40 [00:16<01:12,  2.14s/it][A
+Processing Messages:  18%|█▊        | 7/40 [00:19<01:25,  2.58s/it][A
+Processing Messages:  20%|██        | 8/40 [00:20<01:04,  2.02s/it][A
+
+Processing Messages:   2%|▎         | 1/40 [00:08<05:43,  8.80s/it][A[A
+
+Processing Messages:   5%|▌         | 2/40 [00:09<02:42,  4.27s/it][A[A
+
+Processing Messages:   8%|▊         | 3/40 [00:13<02:24,  3.89s/it][A[A
+Processing Messages:  22%|██▎       | 9/40 [00:26<01:42,  3.29s/it][A
+
+Processing Messages:  10%|█         | 4/40 [00:14<01:38,  2.74s/it][A[A
+Processing Messages:  25%|██▌       | 10/40 [00:27<01:13,  2.46s/it][A
+
+Processing Messages:  12%|█▎        | 5/40 [00:17<01:47,  3.06s/it][A[A
+
+Processing Messages:  15%|█▌        | 6/40 [00:18<01:17,  2.28s/it][A[A
+
+Processing Messages:  18%|█▊        | 7/40 [00:22<01:29,  2.71s/it][A[A
+
+Processing Messages:  20%|██        | 8/40 [00:23<01:06,  2.09s/it][A[A
+Processing Messages:  28%|██▊       | 11/40 [00:37<02:17,  4.73s/it][A
+Processing Messages:  30%|███       | 12/40 [00:38<01:43,  3.71s/it][A
+
+Processing Messages:  22%|██▎       | 9/40 [00:26<01:19,  2.58s/it][A[A
+
+Processing Messages:  25%|██▌       | 10/40 [00:27<01:02,  2.08s/it][A[A
+Processing Messages:  32%|███▎      | 13/40 [00:41<01:34,  3.48s/it][A
+
+Processing Messages:  28%|██▊       | 11/40 [00:29<00:58,  2.01s/it][A[A
+Processing Messages:  35%|███▌      | 14/40 [00:42<01:10,  2.73s/it][A
+
+Processing Messages:  30%|███       | 12/40 [00:30<00:45,  1.62s/it][A[A
+
+Processing Messages:  32%|███▎      | 13/40 [00:32<00:51,  1.90s/it][A[A
+
+Processing Messages:  35%|███▌      | 14/40 [00:33<00:41,  1.60s/it][A[A
+Processing Messages:  38%|███▊      | 15/40 [00:47<01:21,  3.26s/it][AProcessing Messages:  38%|███▊      | 15/40 [00:48<01:20,  3.21s/it]
+Processing Tasks:  56%|█████▌    | 28/50 [14:15<11:14, 30.64s/it]
+
+Processing Messages:  38%|███▊      | 15/40 [00:35<00:41,  1.67s/it][A[A
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:  40%|████      | 16/40 [00:36<00:34,  1.43s/it][A[A
+
+Processing Messages:  42%|████▎     | 17/40 [00:39<00:44,  1.96s/it][A[A
+
+Processing Messages:  45%|████▌     | 18/40 [00:40<00:34,  1.59s/it][A[A
+
+Processing Messages:  48%|████▊     | 19/40 [00:43<00:41,  2.00s/it][A[A
+
+Processing Messages:  50%|█████     | 20/40 [00:44<00:32,  1.62s/it][A[A
+
+Processing Messages:  52%|█████▎    | 21/40 [00:47<00:38,  2.02s/it][A[A
+
+Processing Messages:  55%|█████▌    | 22/40 [00:47<00:29,  1.66s/it][A[A
+Processing Messages:   2%|▎         | 1/40 [00:12<07:56, 12.21s/it][A
+Processing Messages:   5%|▌         | 2/40 [00:12<03:26,  5.44s/it][A
+
+Processing Messages:  57%|█████▊    | 23/40 [00:51<00:36,  2.16s/it][A[A
+
+Processing Messages:  60%|██████    | 24/40 [00:52<00:28,  1.78s/it][A[A
+
+Processing Messages:  62%|██████▎   | 25/40 [00:54<00:32,  2.13s/it][A[A
+
+Processing Messages:  65%|██████▌   | 26/40 [00:55<00:23,  1.71s/it][A[A
+
+Processing Messages:  68%|██████▊   | 27/40 [00:58<00:27,  2.09s/it][A[A
+
+Processing Messages:  70%|███████   | 28/40 [01:00<00:23,  1.93s/it][A[A
+Processing Messages:   8%|▊         | 3/40 [00:24<05:10,  8.40s/it][A
+Processing Messages:  10%|█         | 4/40 [00:25<03:15,  5.42s/it][A
+
+Processing Messages:  72%|███████▎  | 29/40 [01:03<00:25,  2.35s/it][A[A
+
+Processing Messages:  75%|███████▌  | 30/40 [01:04<00:19,  1.95s/it][A[A
+
+Processing Messages:  78%|███████▊  | 31/40 [01:07<00:21,  2.35s/it][A[A
+
+Processing Messages:  80%|████████  | 32/40 [01:09<00:16,  2.03s/it][A[A
+Processing Messages:  12%|█▎        | 5/40 [00:33<03:44,  6.40s/it][A
+Processing Messages:  15%|█▌        | 6/40 [00:34<02:33,  4.51s/it][A
+Processing Messages:  18%|█▊        | 7/40 [00:35<01:47,  3.24s/it][A
+Processing Messages:  20%|██        | 8/40 [00:36<01:18,  2.46s/it][A
+
+Processing Messages:  82%|████████▎ | 33/40 [01:13<00:18,  2.63s/it][A[A
+Processing Messages:  22%|██▎       | 9/40 [00:37<01:04,  2.08s/it][A
+
+Processing Messages:  85%|████████▌ | 34/40 [01:14<00:12,  2.14s/it][A[A
+Processing Messages:  25%|██▌       | 10/40 [00:38<00:50,  1.69s/it][A
+
+Processing Messages:  88%|████████▊ | 35/40 [01:17<00:13,  2.61s/it][A[A
+
+Processing Messages:  90%|█████████ | 36/40 [01:19<00:08,  2.22s/it][A[A
+Processing Messages:  28%|██▊       | 11/40 [00:46<01:43,  3.58s/it][A
+
+Processing Messages:  92%|█████████▎| 37/40 [01:22<00:07,  2.55s/it][A[A
+Processing Messages:  30%|███       | 12/40 [00:46<01:17,  2.76s/it][A
+
+Processing Messages:  95%|█████████▌| 38/40 [01:23<00:04,  2.10s/it][A[A
+Processing Messages:  32%|███▎      | 13/40 [00:48<01:07,  2.50s/it][A
+Processing Messages:  35%|███▌      | 14/40 [00:49<00:52,  2.02s/it][A
+Processing Messages:  38%|███▊      | 15/40 [00:50<00:44,  1.79s/it][A
+
+Processing Messages:  98%|█████████▊| 39/40 [01:27<00:02,  2.60s/it][A[A
+Processing Messages:  40%|████      | 16/40 [00:51<00:35,  1.49s/it][A
+
+Processing Messages: 100%|██████████| 40/40 [01:28<00:00,  2.31s/it][A[AProcessing Messages: 100%|██████████| 40/40 [01:28<00:00,  2.22s/it]
+Processing Tasks:  58%|█████▊    | 29/50 [15:08<13:08, 37.53s/it]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Task raised an exception: Error code: 404 - {'object': 'error', 'message': 'The model `qwen/qwen3-8b` does not exist.', 'type': 'NotFoundError', 'param': None, 'code': 404}
+Processing Tasks:  58%|█████▊    | 29/50 [15:08<10:57, 31.33s/it]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+
+Processing Messages:  42%|████▎     | 17/40 [00:52<00:32,  1.41s/it][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+
+Processing Messages:  45%|████▌     | 18/40 [00:53<00:27,  1.26s/it][A
+Processing Messages:  48%|████▊     | 19/40 [00:57<00:40,  1.93s/it][A
+Processing Messages:  50%|█████     | 20/40 [00:58<00:31,  1.58s/it][A
+Processing Messages:  52%|█████▎    | 21/40 [00:59<00:27,  1.45s/it][A
+Processing Messages:  55%|█████▌    | 22/40 [01:00<00:23,  1.30s/it][A
+Processing Messages:  57%|█████▊    | 23/40 [01:01<00:21,  1.28s/it][A
+Processing Messages:  60%|██████    | 24/40 [01:02<00:18,  1.14s/it][A
+Processing Messages:  62%|██████▎   | 25/40 [01:03<00:17,  1.17s/it][A
+Processing Messages:  65%|██████▌   | 26/40 [01:04<00:15,  1.07s/it][A
+Processing Messages:  68%|██████▊   | 27/40 [01:08<00:24,  1.90s/it][A
+Processing Messages:  70%|███████   | 28/40 [01:08<00:18,  1.53s/it][A
+Processing Messages:  72%|███████▎  | 29/40 [01:10<00:16,  1.52s/it][A
+Processing Messages:  75%|███████▌  | 30/40 [01:11<00:12,  1.29s/it][A
+Processing Messages:  78%|███████▊  | 31/40 [01:12<00:12,  1.37s/it][A
+Processing Messages:  80%|████████  | 32/40 [01:13<00:09,  1.20s/it][A
+Processing Messages:  82%|████████▎ | 33/40 [01:17<00:13,  1.99s/it][A
+Processing Messages:  85%|████████▌ | 34/40 [01:18<00:09,  1.63s/it][A
+Processing Messages:  88%|████████▊ | 35/40 [01:19<00:08,  1.61s/it][A
+Processing Messages:  90%|█████████ | 36/40 [01:20<00:05,  1.35s/it][A
+Processing Messages:  92%|█████████▎| 37/40 [01:24<00:06,  2.10s/it][A
+Processing Messages:  95%|█████████▌| 38/40 [01:25<00:03,  1.70s/it][A
+Processing Messages:  98%|█████████▊| 39/40 [01:26<00:01,  1.66s/it][A
+Processing Messages: 100%|██████████| 40/40 [01:27<00:00,  1.39s/it][AProcessing Messages: 100%|██████████| 40/40 [01:27<00:00,  2.18s/it]
+Traceback (most recent call last):
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/generate.py", line 199, in <module>
+    generate_results(args, model_name, test_cases_total, completed_id_set)
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/generate.py", line 145, in generate_results
+    result = future.result()  # Catch exceptions in tasks
+             ^^^^^^^^^^^^^^^
+  File "/packages/apps/mamba/2.0.8/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/packages/apps/mamba/2.0.8/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/packages/apps/mamba/2.0.8/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/generate.py", line 88, in generate_singal
+    result, process_list = model_inference.inference(question, functions, time, profile,test_case, id)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/model_inference/apimodel_inference.py", line 67, in inference
+    result, process_list = self.multi_step_inference(question, initial_config, functions, involved_classes, test_id, time)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/model_inference/apimodel_inference.py", line 206, in multi_step_inference
+    current_message = agent.respond(inference_message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/model_inference/multi_step/APIModel_agent.py", line 119, in respond
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/_utils/_utils.py", line 279, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 879, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/_base_client.py", line 1290, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/_base_client.py", line 967, in request
+    return self._request(
+           ^^^^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/_base_client.py", line 1071, in _request
+    raise self._make_status_error_from_response(err.response) from None
+openai.NotFoundError: Error code: 404 - {'object': 'error', 'message': 'The model `qwen/qwen3-8b` does not exist.', 'type': 'NotFoundError', 'param': None, 'code': 404}

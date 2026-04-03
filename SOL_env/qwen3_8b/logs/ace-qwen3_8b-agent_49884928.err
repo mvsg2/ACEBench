@@ -1,0 +1,131 @@
+
+=====================================================================
+This module is only for creating or activating Python environments:
+$ mamba create -n myenv -c conda-forge python=3 <package_name>
+$ source activate myenv
+
+Only run "pip install" after activating an environment.
+Running pip without activating an environment is known to cause issues.
+
+To list available environments:
+$ mamba info --envs
+
+Other uses are not tested. More info: https://links.asu.edu/solpy
+=====================================================================
+
+  
+error    libmamba Could not open lockfile '/packages/apps/mamba/2.0.8/pkgs/cache/cache.lock'
+warning  libmamba Cache file "/packages/apps/mamba/2.0.8/pkgs/cache/497deca9.json" was modified by another program
+error    libmamba Could not open lockfile '/packages/apps/mamba/2.0.8/pkgs/cache/cache.lock'
+warning  libmamba Cache file "/packages/apps/mamba/2.0.8/pkgs/cache/09cdf8bf.json" was modified by another program
+
+CondaError: Run 'conda init' before 'conda activate'
+
+Processing Tasks:   0%|          | 0/50 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][A[AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Tasks:   0%|          | 0/50 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s][AProcessing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Processing Messages:   0%|          | 0/40 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/generate.py", line 199, in <module>
+    generate_results(args, model_name, test_cases_total, completed_id_set)
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/generate.py", line 145, in generate_results
+    result = future.result()  # Catch exceptions in tasks
+             ^^^^^^^^^^^^^^^
+  File "/packages/apps/mamba/2.0.8/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/packages/apps/mamba/2.0.8/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/packages/apps/mamba/2.0.8/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/generate.py", line 88, in generate_singal
+    result, process_list = model_inference.inference(question, functions, time, profile,test_case, id)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/model_inference/apimodel_inference.py", line 67, in inference
+    result, process_list = self.multi_step_inference(question, initial_config, functions, involved_classes, test_id, time)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/model_inference/apimodel_inference.py", line 206, in multi_step_inference
+    current_message = agent.respond(inference_message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/CSE-598/Project-2/ACEBench/model_inference/multi_step/APIModel_agent.py", line 114, in respond
+    response = self.client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/_utils/_utils.py", line 279, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 879, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/_base_client.py", line 1290, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/_base_client.py", line 967, in request
+    return self._request(
+           ^^^^^^^^^^^^^^
+  File "/home/vmanda12/.local/lib/python3.12/site-packages/openai/_base_client.py", line 1071, in _request
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided: dummy. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}

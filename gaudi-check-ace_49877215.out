@@ -1,0 +1,114 @@
+========================================
+=== Gaudi Environment Diagnostic ===
+========================================
+Date: Thu Apr  2 21:31:11 MST 2026
+Node: gaudi003
+Job ID: 49877215
+
+=== Step 1: Hardware Detection ===
+hl-smi found at: /usr/bin/hl-smi
++-----------------------------------------------------------------------------+
+| HL-SMI Version:                              hl-1.23.0-fw-62.2.1.1          |
+| Driver Version:                                     1.23.0-2eae87a          |
+| Nic Driver Version:                                 1.23.0-2eae87a          |
+|-------------------------------+----------------------+----------------------+
+| AIP  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncor-Events|
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | AIP-Util  Compute M. |
+|===============================+======================+======================|
+|   0  HL-225              N/A  | 0000:19:00.0     N/A |                   0  |
+| N/A   28C   P0   88W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   1  HL-225              N/A  | 0000:b3:00.0     N/A |                   0  |
+| N/A   28C   P0   89W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   2  HL-225              N/A  | 0000:1a:00.0     N/A |                   3  |
+| N/A   30C   P0   72W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   3  HL-225              N/A  | 0000:b4:00.0     N/A |                   4  |
+| N/A   29C   P0   83W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   4  HL-225              N/A  | 0000:43:00.0     N/A |                   1  |
+| N/A   29C   P0   71W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   5  HL-225              N/A  | 0000:44:00.0     N/A |                   1  |
+| N/A   27C   P0   82W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   6  HL-225              N/A  | 0000:cc:00.0     N/A |                   1  |
+| N/A   30C   P0   83W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+|   7  HL-225              N/A  | 0000:cd:00.0     N/A |                   0  |
+| N/A   27C   P0   77W /  600W  |   768MiB /  98304MiB |     0%            0% |
+|-------------------------------+----------------------+----------------------+
+| Compute Processes:                                               AIP Memory |
+|  AIP       PID   Type   Process name                             Usage      |
+|=============================================================================|
+|   0        N/A   N/A    N/A                                      N/A        |
+|   1        N/A   N/A    N/A                                      N/A        |
+|   2        N/A   N/A    N/A                                      N/A        |
+|   3        N/A   N/A    N/A                                      N/A        |
+|   4        N/A   N/A    N/A                                      N/A        |
+|   5        N/A   N/A    N/A                                      N/A        |
+|   6        N/A   N/A    N/A                                      N/A        |
+|   7        N/A   N/A    N/A                                      N/A        |
++=============================================================================+
+
+Device files:
+total 0
+drwxr-xr-x  2 root root    360 Feb 22 16:16 .
+drwxr-xr-x 21 root root   3780 Feb 22 16:19 ..
+crw-rw-rw-  1 root root 261, 0 Feb 22 16:19 accel0
+crw-rw-rw-  1 root root 261, 1 Feb 22 16:19 accel1
+crw-rw-rw-  1 root root 261, 2 Feb 22 16:19 accel2
+crw-rw-rw-  1 root root 261, 3 Feb 22 16:19 accel3
+crw-rw-rw-  1 root root 261, 4 Feb 22 16:19 accel4
+crw-rw-rw-  1 root root 261, 5 Feb 22 16:19 accel5
+crw-rw-rw-  1 root root 261, 6 Feb 22 16:19 accel6
+crw-rw-rw-  1 root root 261, 7 Feb 22 16:19 accel7
+crw-rw-rw-  1 root root 238, 0 Feb 22 16:19 accel_controlD0
+crw-rw-rw-  1 root root 238, 1 Feb 22 16:19 accel_controlD1
+crw-rw-rw-  1 root root 238, 2 Feb 22 16:19 accel_controlD2
+crw-rw-rw-  1 root root 238, 3 Feb 22 16:19 accel_controlD3
+crw-rw-rw-  1 root root 238, 4 Feb 22 16:19 accel_controlD4
+crw-rw-rw-  1 root root 238, 5 Feb 22 16:19 accel_controlD5
+crw-rw-rw-  1 root root 238, 6 Feb 22 16:19 accel_controlD6
+crw-rw-rw-  1 root root 238, 7 Feb 22 16:19 accel_controlD7
+  No /dev/hl devices
+
+=== Step 2: Container Runtime ===
+/usr/bin/apptainer
+
+vLLM-Gaudi container: FOUND (/data/sse/gaudi/containers/vllm-gaudi.sif)
+-rwxr-xr-x 1 jchoudh3 grp_cra 2.1G Oct 30 13:25 /data/sse/gaudi/containers/vllm-gaudi.sif
+
+vLLM fork .cd dir: FOUND (/data/sse/gaudi/vllm-fork/.cd)
+
+=== Step 3: Python Environment ===
+Conda found: /packages/apps/mamba/2.0.8/bin/conda
+
+# conda environments:
+#
+demo_eee515_venv       /home/vmanda12/.conda/envs/demo_eee515_venv
+tau-bench              /home/vmanda12/.conda/envs/tau-bench
+base                   /packages/apps/mamba/2.0.8
+BCH_CLASS              /packages/envs/BCH_CLASS
+CUDA-Quantum-0.5.0     /packages/envs/CUDA-Quantum-0.5.0
+SE3nv_edit             /packages/envs/SE3nv_edit
+ai-scientist-v2        /packages/envs/ai-scientist-v2
+
+=== Step 4: Network Connectivity ===
+OpenAI API reachable: 401
+HuggingFace Hub reachable: 200
+=== Step 5: HF Cache ===
+HF cache exists: /scratch/vmanda12/hf_cache
+Cached models:
+
+========================================
+=== Diagnostic Summary ===
+========================================
+hl-smi available:      true
+Device files exist:    false
+vLLM container found:  true
+
+STATUS: Some components missing — check above for details
+
+=== Diagnostic Complete ===
