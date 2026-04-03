@@ -178,7 +178,9 @@ if __name__ == "__main__":
     test_files = [f"data_{test_name}.json" for test_name in test_names]
 
     for model_name in args.model:
-        folder_path = os.path.join(result_path, model_name)
+        # Sanitize model name for file paths (e.g., "Qwen/Qwen3-8B" → "Qwen_Qwen3-8B")
+        model_name_safe = model_name.replace("/", "_")
+        folder_path = os.path.join(result_path, model_name_safe)
         if not os.path.exists(folder_path):
             os.makedirs(folder_path)
 

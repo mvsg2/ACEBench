@@ -17,7 +17,8 @@ class BaseHandler:
 
     def write_result(self, result, model_name, result_path):
 
-        
+        # Sanitize model name for file paths (e.g., "Qwen/Qwen3-8B" → "Qwen_Qwen3-8B")
+        model_name = model_name.replace("/", "_")
         os.makedirs(f"{result_path}{model_name}", exist_ok=True)
         
         if type(result) is dict:
