@@ -1,7 +1,7 @@
 .idea
 __pycache__
 /.vscode
-result_all
+# result_all
 score_all
 .env
 modify_name.py
