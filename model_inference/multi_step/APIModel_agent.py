@@ -138,13 +138,16 @@ class APIAgent_step():
             
         current_message["sender"] = "agent"
 
+        # Strip <think>...</think> blocks before routing (Qwen3 reasoning traces)
+        response_stripped = re.sub(r"<think>.*?</think>", "", response, flags=re.DOTALL).strip()
+
         pattern = r"\[.*?\]"
-        match = re.match(pattern, response)
+        match = re.match(pattern, response_stripped)
 
         if match:
             current_message["recipient"] = "execution"
         else:
             current_message["recipient"] = "user"
-        current_message["message"] = response
+        current_message["message"] = response_stripped
 
         return current_message

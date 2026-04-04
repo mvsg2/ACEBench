@@ -242,17 +242,20 @@ class APIAgent_turn():
 
         current_message["sender"] = "agent"
 
-        match = re.search(r"\[.*\]", response)
+        # Strip <think>...</think> blocks before routing (Qwen3 reasoning traces)
+        response_stripped = re.sub(r"<think>.*?</think>", "", response, flags=re.DOTALL).strip()
+
+        match = re.search(r"\[.*\]", response_stripped)
         if match:
             try:
-                self.decode_function_list(response)
+                self.decode_function_list(response_stripped)
                 current_message["recipient"] = "execution"
-                current_message["message"] = response
+                current_message["message"] = response_stripped
             except Exception as e:
                 current_message["recipient"] = "user"
-                current_message["message"] = response
+                current_message["message"] = response_stripped
         else:
             current_message["recipient"] = "user"
-            current_message["message"] = response
+            current_message["message"] = response_stripped
 
         return current_message
