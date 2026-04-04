@@ -2,7 +2,7 @@
 __pycache__
 /.vscode
 # result_all
-score_all
+# score_all
 .env
 modify_name.py
 eval_all.sh

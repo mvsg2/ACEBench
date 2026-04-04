@@ -675,7 +675,7 @@ if __name__ == "__main__":
     ]
 
     # Extract and normalize model names
-    model_names = [model_name.replace("/", "_") for model_name in (args.model or [])]
+    model_names = list(args.model or [])
 
     # Get language
     language = args.language
