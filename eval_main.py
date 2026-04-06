@@ -376,7 +376,7 @@ def special_eval(model_result, prompt, possible_answer, category, model_name, pa
 
 
 
-def agent_eval(model_result, prompt, possible_answer, test_category, model_name):
+def agent_eval(model_result, prompt, possible_answer, test_category, model_name, language="en"):
 
     if not all(len(x) == len(model_result) for x in [prompt, possible_answer]):
         raise ValueError(
@@ -559,7 +559,7 @@ def agent_eval_process(model_name, model_results, possible_answers, test_categor
 
 
 #### Main runner function ####
-def runner(model_names, categories, paths):
+def runner(model_names, categories, paths, language="en"):
     
     for model_name in model_names: 
         for category in categories:
@@ -592,6 +592,7 @@ def runner(model_names, categories, paths):
                     possible_answer,
                     category,
                     model_name,
+                    language,
                 )
                 print(f"Model: {model_name} | ✔️ Test '{category}' is done! | End_to_End Accuracy: {end_accuracy} | Process Accuracy: {process_accuracy}")
             
@@ -681,7 +682,7 @@ if __name__ == "__main__":
     language = args.language
 
     # Call the main function
-    runner(model_names, test_categories, paths)
+    runner(model_names, test_categories, paths, language)
     
     print(f"Models being evaluated: {model_names}")
     print(f"Test categories being used: {test_categories}")

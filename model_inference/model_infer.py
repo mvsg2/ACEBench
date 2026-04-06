@@ -186,14 +186,14 @@ def get_model(model_name, model_path):
             model = Llama(model_path)
         elif "deepseek" in model_name_lower:
             model = Deepseek(model_name)
-        elif "gemini" in model_name_lower:
+        elif "gemini" in model_name_lower or "gemma" in model_name_lower:
             model = Gemini(model_name)
         elif "kimi" in model_name_lower:
             model = Kimi(model_name)
         elif model_path:
             model = Llama(model_path)
         else:
-            raise("Unsupported model")
+            raise Exception(f"Unsupported model: {model_name}")
         model_dict[model_name] = model
     return model
 

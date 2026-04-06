@@ -37,13 +37,25 @@ class APIModelInference(BaseHandler):
         if "gpt" in self.model_name:
             api_key = os.getenv("GPT_AGENT_API_KEY")
             base_url = os.getenv("GPT_BASE_URL")
-        elif "deepseek-r1" in self.model_name:
+        elif "deepseek" in self.model_name:
             api_key = os.getenv("DEEPSEEK_API_KEY")
             base_url = os.getenv("DEEPSEEK_BASE_URL")
         elif "o1" in self.model_name:
             api_key = os.getenv("GPT_AGENT_API_KEY")
             base_url = os.getenv("GPT_BASE_URL")
-            
+        elif "qwen" in self.model_name.lower():
+            api_key = os.getenv("QWEN_API_KEY")
+            base_url = os.getenv("QWEN_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1")
+        elif "claude" in self.model_name.lower():
+            api_key = os.getenv("CLAUDE_API_KEY")
+            base_url = os.getenv("CLAUDE_BASE_URL", "https://api.anthropic.com/v1/")
+        elif "doubao" in self.model_name.lower():
+            api_key = os.getenv("DOUBAO_API_KEY")
+            base_url = os.getenv("DOUBAO_BASE_URL")
+        else:
+            api_key = os.getenv("GPT_AGENT_API_KEY")
+            base_url = os.getenv("GPT_BASE_URL")
+
         self.client = OpenAI(base_url=base_url, api_key=api_key)
         self.model_name = model_name
         self.max_dialog_turns = max_dialog_turns

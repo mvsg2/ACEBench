@@ -383,7 +383,7 @@ def simple_function_checker(
                         return result
 
 
-                    if not(all(dict_checker(param, val, pos)[0]["valid"] == True  for val, pos in zip(value, possible_answer[param]))):
+                    if not(all(dict_checker(param, val, pos, func_name)["valid"] == True  for val, pos in zip(value, possible_answer[param]))):
                         result = {"valid": False, "error": ["Something wrong with specific item"], "error_type": "value_error:dict_items"}
                         return result
                 

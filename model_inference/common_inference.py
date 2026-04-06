@@ -39,6 +39,8 @@ class CommonInference(BaseHandler):
         self.model = get_model(model_name=model_name, model_path=model_path)
 
     def initialize_tokenizer(self, model_path):
+        if model_path is None:
+            return None
         from transformers import AutoTokenizer
         tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
         return tokenizer

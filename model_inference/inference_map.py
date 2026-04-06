@@ -24,6 +24,9 @@ inference_map_groups = {
         "qwen2.5-7b-instruct",
         "qwen2.5-14b-instruct",
         "qwen2.5-72b-instruct",
+        "qwen3-4b",
+        "qwen3-8b",
+        "qwen3-14b",
         "doubao-pro-32k",
         "deepseek-v3",
         "deepseek-r1",
@@ -36,6 +39,7 @@ inference_map_groups = {
     CommonInference: [
         "gemini-1.5-pro",
         "gemini-2.0-flash-exp",
+        "gemma-3-27b-it",
         "qwen2.5-7b-instruct-local",
         "Meta-Llama-3.1-8B-Instruct-local",
         "watt-tool-8B-local",
