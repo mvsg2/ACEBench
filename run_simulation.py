@@ -18,7 +18,7 @@ from model_inference.simulation_inference import SimulationInference
 from category import ACE_DATA_CATEGORY
 
 
-SIMULATION_MODELS = ["qwen3-4b", "qwen3-8b", "qwen3-14b", "gemma-3-27b-it"]
+SIMULATION_MODELS = ["qwen3-4b", "qwen3-8b", "qwen3-14b", "gemma-4-27b-it"]
 
 
 def load_test_cases(base_path, filenames):

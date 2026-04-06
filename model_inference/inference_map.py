@@ -39,7 +39,7 @@ inference_map_groups = {
     CommonInference: [
         "gemini-1.5-pro",
         "gemini-2.0-flash-exp",
-        "gemma-3-27b-it",
+        "gemma-4-27b-it",
         "qwen2.5-7b-instruct-local",
         "Meta-Llama-3.1-8B-Instruct-local",
         "watt-tool-8B-local",
