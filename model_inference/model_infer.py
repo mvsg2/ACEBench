@@ -3,7 +3,10 @@ import os
 
 import subprocess
 from openai import OpenAI
-import google.generativeai as genai
+try:
+    import google.generativeai as genai
+except Exception:
+    genai = None
 try:
     from vllm import LLM, SamplingParams
 except ImportError:
@@ -110,6 +113,8 @@ class YourClass:
 
 class Gemini(object):
     def __init__(self, model_name, model_path=None, temperature=0.001, top_p=1, max_tokens=1000, language="zh") -> None:
+        if genai is None:
+            raise ImportError("google-generativeai is not available in this environment")
         genai.configure(api_key=os.getenv("GEMINI_API_KEY"), transport='rest')
         self.model_name = model_name
         self.last_request_time = 0  # To track the time of the last request

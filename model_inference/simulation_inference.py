@@ -26,7 +26,7 @@ class SimulationInference(BaseHandler):
         "qwen3-4b":      {"seed": 42,  "error_rate": 0.42},
         "qwen3-8b":      {"seed": 43,  "error_rate": 0.30},
         "qwen3-14b":     {"seed": 44,  "error_rate": 0.22},
-        "gemma-4-27b-it": {"seed": 45,  "error_rate": 0.20},
+        "gemma-4-31b-it": {"seed": 45,  "error_rate": 0.20},
     }
 
     def __init__(self, model_name, model_path=None, temperature=0.001, top_p=1,

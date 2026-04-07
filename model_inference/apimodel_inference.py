@@ -16,6 +16,13 @@ from model_inference.multi_step.multi_step_scene import Mulit_Step_Scene
 from model_inference.multi_step.APIModel_agent import APIAgent_step
 from model_inference.multi_step.execution_role_step import EXECUTION_STEP
 
+# Maps internal model names to OpenRouter API model IDs
+OPENROUTER_MODEL_MAP = {
+    "qwen3-4b":  "qwen/qwen3-4b",
+    "qwen3-8b":  "qwen/qwen3-8b",
+    "qwen3-14b": "qwen/qwen3-14b",
+}
+
 SAVED_CLASS = {
                 "BaseApi": ["wifi","logged_in"],
                 "MessageApi": ["inbox"],
@@ -58,6 +65,11 @@ class APIModelInference(BaseHandler):
 
         self.client = OpenAI(base_url=base_url, api_key=api_key)
         self.model_name = model_name
+        # Use provider-prefixed name when calling OpenRouter
+        if base_url and "openrouter" in base_url.lower():
+            self.api_model_name = OPENROUTER_MODEL_MAP.get(model_name, model_name)
+        else:
+            self.api_model_name = model_name
         self.max_dialog_turns = max_dialog_turns
         self.language = language
         self.user_model = user_model
@@ -117,7 +129,7 @@ class APIModelInference(BaseHandler):
             try:
                 response = self.client.chat.completions.create(
                     messages=message,
-                    model=self.model_name,
+                    model=self.api_model_name,
                     temperature=self.temperature,
                     max_tokens=self.max_tokens,
                     top_p=self.top_p,
